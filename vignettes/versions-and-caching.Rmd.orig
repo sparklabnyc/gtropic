@@ -116,9 +116,9 @@ gtropic_data(
 The manifest is still the most precise record: it pins the exact files, not
 only the versions.
 
-With the default `version = ":latest"`, a session reuses what it learned about
-the latest versions for `getOption("gtropic.discovery_ttl")` seconds (600 by
-default) before asking the server again, so a new weekly release is seen
+With the default `version = ":latest"`, an R session reuses what it learned about
+the latest available versions for `getOption("gtropic.discovery_ttl")` seconds (600 by
+default) before checking the Harvard Dataverse data collection again, so a new weekly release is seen
 within ten minutes.
 
 ## Caching

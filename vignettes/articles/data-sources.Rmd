@@ -16,6 +16,17 @@ available before you query.
 
 ## Sources
 
+The backend G-TROPIC data pipeline that maintains the G-TROPIC data collection on Harvard Dataverse
+is open source and available at [github.com/sparklabnyc/gtropic_backend](https://github.com/sparklabnyc/gtropic_backend).
+
+The backend relies on the following raw data sources:
+
+- 🌪️ IBTrACS storm track data
+- 🌧️ ERA5-Land precipitation data
+- 🌊 Groundsource flood polygons
+- 🏘️ GHSL population rasters
+- 🌍 geoBoundaries ADM2 polygons
+
 | Source | Provides | Updates and coverage |
 | --- | --- | --- |
 | IBTrACS | storm tracks, identifiers, names and intensities, from which wind exposure and storm distances are derived | raw data on Sundays, Tuesdays and Thursdays; recent storms are provisional for one to three days, and best tracks are finalised after one to two years |

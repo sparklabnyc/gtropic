@@ -14,21 +14,21 @@ vignette: >
 library(gtropic)
 ```
 
-`gtropic_data()` filters by place, by date and by storm. This vignette covers
-each kind of filter and how they combine. The radius and window arguments,
-which link rainfall and floods to storms, are covered in `vignette("linkage")`.
+There are three primary ways you can filter queries with `gtropic_data()`: by geography, by date, and by storm.
+This vignette covers each kind of filter and how they combine. The radius and window arguments,
+which link rainfall and floods to storms, are covered in their own vignette, see `vignette("linkage")`.
 
 ## How filters combine
 
-Several values in one argument are combined with OR; different arguments are
-combined with AND, as in `dplyr::filter()`:
+Several values passed within one argument are combined with OR, while different arguments are
+combined with AND. This is the same behaviour you might be familiar with using `dplyr::filter()`:
 
 
 ``` r
 # OR within an argument: every unit in the United States or Mexico
 gtropic_data(WHO_ENTITY = c("United States", "Mexico"))
 
-# AND across arguments: units named "San Jose" that are in Costa Rica
+# AND across arguments: units named "San Jose" that are also in Costa Rica
 gtropic_data(ADM2_NAME = "San Jose", ADM2_GROUP = "CRI")
 
 # AND across arguments: Hurricane Katrina's rows in the United States only
@@ -48,7 +48,7 @@ gtropic_data(WHO_ENTITY = "Mexico", ADM2_GROUP = "USA")
 #> ℹ Use `gtropic_adm2()` to explore valid combinations.
 ```
 
-## Places
+## Geographic filters
 
 Five arguments select administrative units, and `polygon` selects them by
 location.
@@ -62,8 +62,9 @@ location.
 | `WHO_REGION` | WHO region | case-insensitive |
 
 Names are matched after trimming whitespace, and the results use the
-dataset's own spelling. Every value must match: one misspelled country among
-five stops the whole query, and the error suggests near matches.
+dataset's own spelling (as opposed to yours). Every value you supply
+must have a match: one misspelled country among five stops the whole query,
+and the error suggests near matches. For instance:
 
 
 ``` r
@@ -75,7 +76,8 @@ gtropic_data(WHO_ENTITY = c("Untied States", "Mexcio"), date_range = 2005)
 #> ℹ See `gtropic_adm2()` for the full list of valid values.
 ```
 
-`gtropic_adm2()` lists the valid values:
+The `gtropic_adm2()` function lists the valid geographic filter values available.
+You can call it and inspect the table to figure out how to obtain data you're interested in:
 
 
 ``` r
@@ -98,9 +100,9 @@ gtropic_adm2()
 
 ### Filtering with a polygon
 
-`polygon` takes an `sf` or `sfc` object and needs the optional `sf` package.
-A unit is selected when its population-weighted centroid lies inside the
-polygon:
+The `polygon` argument takes an `sf` or `sfc` object and needs the optional `sf` package installed.
+An ADM2 unit is selected and returned in your query when its population-weighted centroid lies inside the
+polygon you pass:
 
 
 ``` r
@@ -139,7 +141,7 @@ Two points to keep in mind:
 1. **The polygon needs a coordinate reference system.** A polygon in any CRS
    other than EPSG:4326 is transformed to match the published centroids;
    `reproject = FALSE` makes that an error instead.
-2. **Membership can change between years.** Centroids move as populations
+2. **ADM2 membership within a given polygon may change between years.** Centroids move as populations
    shift, so a unit near the boundary can be inside in one year and outside in
    the next. A unit is selected if its centroid was inside in *any* year the
    query covers. A multi-year polygon query says so, and warns, listing the
@@ -153,13 +155,13 @@ gtropic_diagnostics(nc_10to11)$polygon_inconsistent
 #> NULL
 ```
 
-The named geographic filters do not change between years.
+The named geographic filters never change between years.
 
-## Dates
+## Temporal filters
 
 `date_range` takes one or two endpoints; a single value is used for both, so
-`2025` means all of 2025. `date_list` takes a vector of exact dates instead.
-The two cannot be combined.
+`2025` is parsed as `c(2025, 2025)`, and semantically means "all of 2025".
+`date_list` takes a vector of exact dates instead. The two cannot be combined.
 
 Partial dates expand to the start of their period for the first endpoint and
 to the end for the second, so `c(2001, 2003)` covers three years:
@@ -250,10 +252,10 @@ observation, when it formed, not when it made landfall or reached a unit.
 G-TROPIC's yearly storm, wind, zero-pair and track files are organised by the
 same date, not by the published `SEASON`. Two consequences follow:
 
-1. **Records can fall outside the period.** A storm that forms on
-   30 September and lasts ten days contributes wind and rainfall into October,
-   and a September query returns those rows too.
-2. **A storm that formed before the period is left out**, even if it struck
+1. **Returned exposure data can fall outside the requested period.** For example, a storm that forms on
+   30 September and lasts ten days will contribute wind and rainfall into October,
+   and a September query will return those rows too.
+2. **A storm that formed before the requested period is left out**, even if it struck
    your region during it. A storm forming on 28 August that reaches Texas on
    3 September is not returned by:
 
@@ -262,9 +264,9 @@ same date, not by the published `SEASON`. Two consequences follow:
 gtropic_data(ADM2_GROUP = "USA", date_range = c("2002-09-01", "2002-09-30"))
 ```
 
-### Selecting storms by when they reached a unit
+### How to select storms by when they reached a unit
 
-Query a wider period, then filter `links` on `LOCAL_DATE_STORM_CLOSEST`, the
+Query a wider `date_range`, then filter `links` on `LOCAL_DATE_STORM_CLOSEST`, which is the
 local date the storm passed closest to each unit:
 
 
@@ -284,7 +286,7 @@ struck_in_september <- res$links |>
 Tropical cyclones rarely last more than two or three weeks, so two months
 either side is generous.
 
-## Storms
+## Storm filters
 
 Three arguments select storms directly. `STORM_NAME` is matched
 case-insensitively; `STORM_ID` and `USA_ATCF_ID` must match exactly.
@@ -317,7 +319,7 @@ haiyan <- gtropic_data(STORM_ID = "2013306N07162")
 
 ## Summary
 
-- Values within an argument combine with OR; arguments combine with AND.
+- Values within an argument combine with OR; values across arguments combine with AND.
 - Every filter value must match a published value.
 - Dates select storms by genesis date, so returned records can extend beyond
   the period; use `LOCAL_DATE_STORM_CLOSEST` to select by impact date.
@@ -326,13 +328,14 @@ haiyan <- gtropic_data(STORM_ID = "2013306N07162")
 
 ## Where to go next
 
-- `vignette("getting-started")`: a first query and what it returns.
-- `vignette("filtering")`: how place, date and storm filters combine.
-- `vignette("linkage")`: joining precipitation and flood records to storms
-  without double counting.
-- `vignette("plotting")`: exposure, count and track maps.
-- `vignette("versions-and-caching")`: manifests, dataset versions and the
-  download cache.
+- `vignette("getting-started")`: covers a first query with `gtropic_data()` and the data returned.
+- `vignette("filtering")`: details how place, date and storm filters combine in `gtropic_data()`.
+- `vignette("linkage")`: illustrates design choices analysts must make when linking precipitation
+  and flood data to storms, and how to avoid double counting.
+- `vignette("plotting")`: demonstrates how to use `gtropic_plot()` to construct static and
+  interactive maps.
+- `vignette("versions-and-caching")`: walks through reproducible data retrieval, dataset versioning,
+  and how to manage the download cache.
 - [Data sources](https://sparklabnyc.github.io/gtropic/articles/data-sources.html)
   and the [plot gallery](https://sparklabnyc.github.io/gtropic/articles/plot-gallery.html)
   on the package website.

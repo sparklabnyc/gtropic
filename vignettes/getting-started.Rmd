@@ -14,14 +14,20 @@ vignette: >
 library(gtropic)
 ```
 
-G-TROPIC is a global collection of tropical cyclone exposure data, published
-on Harvard Dataverse and updated weekly. For every storm since 1980 in the
-International Best Track Archive for Climate Stewardship (IBTrACS), it records
-which second-level administrative units (ADM2) the storm came near, and the
-wind, precipitation and flooding each unit experienced. It combines IBTrACS
-tracks with ERA5-Land precipitation, Groundsource flood polygons, GHSL
-population and geoBoundaries ADM2 units. `gtropic` retrieves, filters and maps
-these data. It returns the published values as they are and recomputes nothing.
+The `gtropic` R package retrieves, filters and maps tropical cyclone exposure data from
+the [G-TROPIC](https://dataverse.harvard.edu/dataverse/gtropic) data collection: a live,
+multi-exposure dataset, resolved at ADM2-level, spanning global tropical storms from 1980
+onward, published on Harvard Dataverse, and updated weekly with version control to
+incorporate the latest available data.
+
+With `gtropic` you can quickly and easily work with the latest, ADM2-resolution storm
+exposure data directly in R. Exposures and metadata include:
+
+- 🌪️ modeled wind and wind-radii metrics derived from IBTrACS storm tracks;
+- 🌧️ precipitation data collated from ERA5-Land;
+- 🌊 flood data obtained via Groundsource;
+- 🏘️ population data from GHSL; and
+- 🌍 second-level administrative unit (ADM2) polygons from geoBoundaries
 
 This vignette runs a first query and explains what comes back. The
 [data sources](https://sparklabnyc.github.io/gtropic/articles/data-sources.html)
@@ -30,8 +36,9 @@ and the helpers that list the available years, places and storms.
 
 ## A first query
 
-`gtropic_data()` is the main function. This call retrieves every table for the
-storms that formed in 2025 and came near the United States:
+`gtropic_data()` is the main function. The below call retrieves all G-TROPIC data
+for storms that formed in calendar year 2025 (as opposed to season)
+and came near the United States:
 
 
 ``` r
@@ -82,9 +89,9 @@ usa_25
 #> ℹ Use `summary()` for detail; 2 warning(s) recorded, see gtropic_diagnostics().
 ```
 
-The printout gives the dataset version, the genesis dates covered, how many
-storms and units were selected, and the size of each table. `summary()` adds
-the resolved filters and any diagnostics:
+The printout gives the dataset version, the storm genesis dates covered, how many
+storms and units were retrieved for this given query, and the size of each table.
+Calling `summary()` adds detail, including resolved filters and any diagnostics:
 
 
 ``` r
@@ -97,7 +104,7 @@ summary(usa_25)
 #> • Server: "dataverse.harvard.edu"
 #> • Historical dataset: doi:10.7910/DVN/EAVWC3 v1.0
 #> • Files retrieved: 10 (189.1 MB)
-#> • Retrieved at: 2026-11-26 17:16:27 UTC
+#> • Retrieved at: 2026-12-02 21:11:16 UTC
 #>
 #> ── Tables ──
 #>
@@ -136,7 +143,7 @@ summary(usa_25)
 #> utilizing G-TROPIC flood exposure metrics. See ?gtropic_known_limitations.
 ```
 
-Three defaults shape the result:
+Three default values have implicitly shaped the resulting data in `usa_25`:
 
 - `wind_radius_km = 500` keeps wind records for unit-storm pairs whose storm
   track passed within 500 km of the unit's population-weighted centroid.
@@ -146,9 +153,12 @@ Three defaults shape the result:
   equivalents, keep rainfall and floods from two days before to one day after
   the storm's closest approach to each unit.
 
-These values do not define "exposure"; choose them for your study. `Inf` or
-`NULL` removes a radius. `vignette("filtering")` and `vignette("linkage")`
-cover them in detail.
+These values do not define "exposure", but rather determine how much data comes back
+in response to your `gtropic_data()` query. What is considered an exposure for one research
+study may be inappropriate for another, so we advise caution when determining your spatial
+and temporal filters. Setting the spatial `<wind/precip/flood>_radius_km` arguments to
+`Inf` or `NULL` removes the corresponding spatial filter entirely.
+The `vignette("filtering")` and `vignette("linkage")` provide more detail.
 
 ## The returned object
 
@@ -246,9 +256,9 @@ usa_25$links
 It gives the local date of closest approach (`LOCAL_DATE_STORM_CLOSEST`), the
 distance (`STORM_DIST_KM`), whether the pair lies inside each hazard's radius
 (`WIND_IN_FIELD`, `PRECIP_IN_FIELD`, `FLOOD_IN_FIELD`), and each precipitation
-and flood window. Precipitation and flood records are returned once each, even
+and flood temporal window. Precipitation and flood records are returned once each, even
 when a day or an event falls inside two storms' windows, so assign them to
-storms by joining through `links`: `vignette("linkage")` shows how to do that
+storms by joining through `links`: `vignette("linkage")` illustrates how to accomplish this
 without double counting.
 
 ## Query metadata
@@ -263,7 +273,7 @@ gtropic_manifest(usa_25)
 #> • Historical dataset: doi:10.7910/DVN/EAVWC3 (version 1.0)
 #> • Files recorded: 10
 #> • Total size: 189.1 MB
-#> • Retrieved: 2026-11-26 17:16:27 UTC
+#> • Retrieved: 2026-12-02 21:11:16 UTC
 #> • Package version: "0.0.0.9002"
 #>
 #> ℹ Pass this object as `manifest` to `gtropic_data()` to
@@ -314,7 +324,8 @@ gtropic_diagnostics(usa_25)
 ```
 
 The manifest replays the same retrieval later, even after the dataset has been
-revised (`vignette("versions-and-caching")`). `gtropic_availability()` records
+revised (see `vignette("versions-and-caching")` for more).
+The `gtropic_availability()` function records
 the sources' update schedules and known coverage. These drive the warnings a
 query may give, for example about provisional IBTrACS data for recent storms,
 the few days' lag of ERA5-Land precipitation, or the end of the flood record on
@@ -324,19 +335,20 @@ the few days' lag of ERA5-Land precipitation, or the end of the flood record on
 
 Downloads are kept in a cache between sessions, and a query estimated to need
 more than 1 GB of new downloads asks before it starts; in a script it stops
-instead, unless you pass `confirm = FALSE`. `vignette("versions-and-caching")`
-covers both.
+instead, unless you pass `confirm = FALSE` when calling `gtropic_data()`.
+The `vignette("versions-and-caching")` offers further guidance.
 
 
 ## Where to go next
 
-- `vignette("getting-started")`: a first query and what it returns.
-- `vignette("filtering")`: how place, date and storm filters combine.
-- `vignette("linkage")`: joining precipitation and flood records to storms
-  without double counting.
-- `vignette("plotting")`: exposure, count and track maps.
-- `vignette("versions-and-caching")`: manifests, dataset versions and the
-  download cache.
+- `vignette("getting-started")`: covers a first query with `gtropic_data()` and the data returned.
+- `vignette("filtering")`: details how place, date and storm filters combine in `gtropic_data()`.
+- `vignette("linkage")`: illustrates design choices analysts must make when linking precipitation
+  and flood data to storms, and how to avoid double counting.
+- `vignette("plotting")`: demonstrates how to use `gtropic_plot()` to construct static and
+  interactive maps.
+- `vignette("versions-and-caching")`: walks through reproducible data retrieval, dataset versioning,
+  and how to manage the download cache.
 - [Data sources](https://sparklabnyc.github.io/gtropic/articles/data-sources.html)
   and the [plot gallery](https://sparklabnyc.github.io/gtropic/articles/plot-gallery.html)
   on the package website.

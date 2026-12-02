@@ -31,7 +31,8 @@ library(dplyr)
 
 This vignette covers how precipitation and flood records are linked to storms,
 and how to aggregate them without counting the same record twice. Use
-`STORM_ID` for every join and grouping: `STORM_NAME` can repeat.
+`STORM_ID` as the unique identifier for every join and grouping:
+`STORM_NAME` can be the same for two distinct storms occurring in differing basins.
 
 Wind exposure comes already linked: the `wind` table has one row per unit and
 storm.
@@ -52,10 +53,10 @@ Each hazard has a **radius**. `wind_radius_km`, `precip_radius_km` and
 `flood_radius_km`, all 500 km by default, are compared with `STORM_DIST_KM`,
 the published distance between the storm track and the unit's
 population-weighted centroid. A pair is kept for a hazard when that distance is
-at most the radius; `Inf` or `NULL` removes the bound. Storms that come within
+at most the specified radius; `Inf` or `NULL` removes the bound. Storms that come within
 no radius of any selected unit are left out of the result.
 
-Precipitation and floods also have a **window** of local dates around
+Precipitation and floods also have a **temporal window** of local dates around
 `LOCAL_DATE_STORM_CLOSEST`, the date the storm passed closest to the unit:
 
 ```
@@ -92,8 +93,9 @@ A larger `precip_radius_km` or `flood_radius_km` therefore keeps pairs outside
 the wind radius; the `*_IN_FIELD` columns say which hazards each pair counts
 for.
 
-Geographic filters are outer bounds. The radii narrow the units within them
-but never add others: a query for the United States with a large wind radius
+The geographic filters discussed in `vignette("filtering")` define outer geographic bounds.
+The radii arguments narrow the units within them
+but never add others: for instance, a query for the United States with a large wind radius
 does not return units in Mexico, even if the storm's wind field reached it.
 
 Two more rules decide what the other tables hold. A finite radius leaves out
