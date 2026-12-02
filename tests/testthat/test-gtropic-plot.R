@@ -221,10 +221,9 @@ test_that("caption provenance and hazard settings come from the supplied data", 
     c(
       "Source: G-TROPIC R package v.0.0.0.9000",
       "Data retrieved on 2020-08-08 13:00:00 EDT",
-      paste0(
-        "Datasets: Historical v.3.0 (doi:10.1/historical) / ",
-        "Current-year v.14.0 (doi:10.1/current)"
-      ),
+      # Lines over 85 characters wrap, with continuation lines indented.
+      "Datasets: Historical v.3.0 (doi:10.1/historical) / Current-year v.14.0",
+      "  (doi:10.1/current)",
       "Precip parameters: radius=400 km, window=-2/+1 days, aggregate=sum",
       "Warning: No non-missing precipitation data for ADM2_ID PLOT.5.",
       paste0(

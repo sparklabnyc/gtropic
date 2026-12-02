@@ -157,10 +157,31 @@ test_that("categorical ADM2 wind fills classify aggregated local exposure", {
   expect_identical(key_labels$label, key$category)
   expect_identical(info$wind_categories$VMAX_SUST_MS$kind, "saffir_simpson")
   expect_match(
-    p$labels$caption,
+    gsub("\\s+", " ", p$labels$caption),
     "Categorical exposure: source metric=VMAX_SUST_MS, aggregate=max, key=Saffir–Simpson-equivalent, unit=m/s",
     fixed = TRUE
   )
+  # The description is longer than a caption line, so it wraps (O11).
+  expect_true(all(nchar(strsplit(p$labels$caption, "\n")[[1L]]) <= 85L))
+
+  # Seven labelled categories spread across the panel so their labels do
+  # not run into each other (O11): neighbours are at least 10% of the panel
+  # width apart, and the strip stays inside the panel.
+  bbox <- attr(p, "gtropic_bbox")
+  x_span <- unname(bbox[3] - bbox[1])
+  gaps <- diff(sort(key_labels$x)) / x_span
+  expect_true(all(gaps >= 0.1))
+  expect_true(all(key_labels$x >= bbox[1] & key_labels$x <= bbox[3]))
+})
+
+test_that("short categorical and continuous key strips keep their width", {
+  bbox <- c(0, 0, 100, 50)
+  continuous <- plot_metric_key_layout(NULL, bbox, 32L)
+  expect_equal(range(continuous$x), c(34, 72))
+  few <- plot_metric_key_layout(NULL, bbox, 3L, categorical = TRUE)
+  expect_equal(range(few$x), c(34, 72))
+  many <- plot_metric_key_layout(NULL, bbox, 12L, categorical = TRUE)
+  expect_equal(range(many$x), c(5, 95))
 })
 
 test_that("Saffir-Simpson keys accept equivalent metre-per-second units", {

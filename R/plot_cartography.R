@@ -498,6 +498,11 @@ plot_wrap_caption <- function(caption, width = 80L) {
 }
 
 #' Preserve automatic caption lines for static maps
+#'
+#' A user's caption is rewrapped as one paragraph. Automatic captions keep
+#' their lines; a line longer than 85 characters (for example the categorical
+#' key description) is wrapped, with continuation lines indented, so it is not
+#' cut off at the edge of the figure.
 #' @keywords internal
 #' @noRd
 plot_map_caption <- function(info, caption = NULL, crs = NULL) {
@@ -505,7 +510,16 @@ plot_map_caption <- function(info, caption = NULL, crs = NULL) {
   if (!is.null(caption)) {
     return(plot_wrap_caption(text))
   }
-  text
+  lines <- strsplit(text, "\n", fixed = TRUE)[[1L]]
+  wrapped <- vapply(
+    lines,
+    function(x) {
+      paste(strwrap(x, width = 86L, exdent = 2L), collapse = "\n")
+    },
+    character(1),
+    USE.NAMES = FALSE
+  )
+  paste(wrapped, collapse = "\n")
 }
 
 #' Format finite numeric values without scientific notation

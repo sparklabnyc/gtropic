@@ -177,7 +177,12 @@ plot_add_metric_key <- function(
   if (!length(values)) {
     return(p)
   }
-  layout <- plot_metric_key_layout(position, bbox, length(values))
+  layout <- plot_metric_key_layout(
+    position,
+    bbox,
+    length(values),
+    categorical = categorical
+  )
   key <- data.frame(
     x = layout$x,
     y = layout$y,
@@ -262,20 +267,31 @@ plot_count_category <- function(
 }
 
 #' Locate a metric scale strip relative to one panel's geographic extent
+#'
+#' A horizontal strip spans 38% of the panel width. A categorical strip labels
+#' every tile, so it widens with the number of categories (about 11% of the
+#' panel per category, at most 90%) to keep neighbouring labels apart.
 #' @keywords internal
 #' @noRd
-plot_metric_key_layout <- function(position, bbox, n) {
+plot_metric_key_layout <- function(position, bbox, n, categorical = FALSE) {
   x_span <- bbox[3] - bbox[1]
   y_span <- bbox[4] - bbox[2]
   horizontal <- function(y, label_y) {
-    x <- seq(bbox[1] + x_span * 0.34, bbox[1] + x_span * 0.72, length.out = n)
+    from <- 0.34
+    to <- 0.72
+    if (isTRUE(categorical)) {
+      width <- min(0.9, max(to - from, 0.11 * n))
+      from <- min(max(0.05, 0.53 - width / 2), 0.95 - width)
+      to <- from + width
+    }
+    x <- seq(bbox[1] + x_span * from, bbox[1] + x_span * to, length.out = n)
     list(
       x = x,
       y = rep(y, n),
       label_x = x[c(1L, n)],
       label_y = rep(label_y, 2L),
       label_hjust = c(0, 1),
-      tile_width = x_span * 0.39 / n,
+      tile_width = x_span * (to - from + 0.01) / n,
       tile_height = y_span * 0.025
     )
   }
