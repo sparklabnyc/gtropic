@@ -20,7 +20,10 @@ files used.
 
 ## Where to ask?
 
-*   If it's a question about using gtropic or R: start with the
+*   If it's a question about using gtropic or G-TROPIC data, or an idea:
+    ask in [Discussions](https://github.com/sparklabnyc/gtropic/discussions).
+
+*   If it's a general question about R: start with the
     [Posit Community](https://forum.posit.co/) forum or Stack Overflow.
 
 *   If it's a bug in the package: you're in the right place,

@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Questions and ideas
+    url: https://github.com/sparklabnyc/gtropic/discussions
+    about: Ask how to use gtropic or G-TROPIC data, or share an idea, in GitHub Discussions.
   - name: Documentation
     url: https://sparklabnyc.github.io/gtropic/
     about: Reference pages and articles on querying, filtering, linkage, plotting, versions and caching.
