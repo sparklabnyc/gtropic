@@ -1,30 +1,31 @@
 Package: gtropic
-Title: Retrieve, Filter, and Plot G-TROPIC Global Tropical Cyclone
-    Exposure Data (1980-Present)
+Title: Access and Plot 'G-TROPIC' Tropical Cyclone Exposure Data
 Version: 0.0.0.9002
 Authors@R: c(
-    person("Lawrence G.", "Chillrud", role = "aut",
+    person("Lawrence G.", "Chillrud", , "chili@u.northwestern.edu", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0003-0727-0161")),
     person("Lingke", "Jiang", role = "aut"),
-    person("Majd", "Abid", role = "aut"),
+    person("Majd", "Abid", role = "aut",
+           comment = c(ORCID = "0009-0009-8065-7101")),
     person("G. Brooke", "Anderson", role = "aut"),
-    person("Robbie M.", "Parks", , "robbie.parks@columbia.edu", role = c("aut", "cre", "cph"),
+    person("Robbie M.", "Parks", , "robbie.parks@columbia.edu", role = c("aut", "cph"),
            comment = c(ORCID = "0000-0002-7916-1717")),
     person("Columbia University", role = "fnd",
            comment = c(ROR = "00hj8s172"))
   )
-Description: A retrieval, filtering, and plotting client for the live
-    (updated weekly) G-TROPIC collection of tropical cyclone exposure
-    datasets published on Harvard Dataverse. Exposure datasets include
-    wind, precipitation, and flooding data at second-level administrative
-    unit (ADM2) resolution for every ADM2 and International Best Track
-    Archive for Climate Stewardship (IBTrACS) recorded storm globally,
-    from 1980 to the present. Provides a single cornerstone query
-    function, discovery helpers for exploring the available vocabulary of
-    administrative units and storms, version manifests for reproducible
-    re-retrieval, and an on-disk cache enabled by default. The package
-    performs no scientific recomputation, published exposure columns are
-    authoritative.
+Description: Retrieves, filters and maps tropical cyclone exposure data
+    from the 'G-TROPIC' collection on 'Harvard Dataverse'
+    <https://dataverse.harvard.edu/dataverse/gtropic>, which is updated
+    weekly (<doi:10.7910/DVN/EAVWC3>). For every second-level
+    administrative unit (ADM2) and every storm in the International Best
+    Track Archive for Climate Stewardship (IBTrACS) since 1980, the
+    collection provides wind and precipitation exposure; from 2000 it also
+    provides flood exposure based on places named in news reports of
+    flooding. A single query function is complemented by helpers for
+    exploring the available administrative units and storms, version
+    manifests for reproducible retrieval, a managed on-disk cache, and
+    static and interactive maps. Published exposure values are returned as
+    they are; nothing is recomputed.
 License: GPL (>= 3)
 URL: https://github.com/sparklabnyc/gtropic,
     https://sparklabnyc.github.io/gtropic/
@@ -61,9 +62,10 @@ Suggests:
     withr
 VignetteBuilder:
     knitr
-Config/Needs/website: ggplot2, sf, rnaturalearth, rnaturalearthdata, leaflet, ggnewscale, ragg, rmarkdown
+Config/Needs/website: ggplot2, sf, rnaturalearth, rnaturalearthdata,
+    leaflet, ggnewscale, ragg, rmarkdown
 Config/roxygen2/version: 8.1.1
 Config/testthat/edition: 3
 Encoding: UTF-8
-LazyData: false
+Language: en-US
 Roxygen: list(markdown = TRUE)

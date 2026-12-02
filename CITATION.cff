@@ -7,26 +7,28 @@ cff-version: 1.2.0
 message: 'To cite package "gtropic" in publications use:'
 type: software
 license: GPL-3.0-or-later
-title: 'gtropic: Retrieve, Filter, and Plot G-TROPIC Global Tropical Cyclone Exposure
-  Data (1980-Present)'
+title: 'gtropic: Access and Plot ''G-TROPIC'' Tropical Cyclone Exposure Data'
 version: 0.0.0.9002
-abstract: A retrieval, filtering, and plotting client for the live (updated weekly)
-  G-TROPIC collection of tropical cyclone exposure datasets published on Harvard Dataverse.
-  Exposure datasets include wind, precipitation, and flooding data at second-level
-  administrative unit (ADM2) resolution for every ADM2 and International Best Track
-  Archive for Climate Stewardship (IBTrACS) recorded storm globally, from 1980 to
-  the present. Provides a single cornerstone query function, discovery helpers for
-  exploring the available vocabulary of administrative units and storms, version manifests
-  for reproducible re-retrieval, and an on-disk cache enabled by default. The package
-  performs no scientific recomputation, published exposure columns are authoritative.
+abstract: Retrieves, filters and maps tropical cyclone exposure data from the 'G-TROPIC'
+  collection on 'Harvard Dataverse' <https://dataverse.harvard.edu/dataverse/gtropic>,
+  which is updated weekly (<https://doi.org/10.7910/DVN/EAVWC3>). For every second-level
+  administrative unit (ADM2) and every storm in the International Best Track Archive
+  for Climate Stewardship (IBTrACS) since 1980, the collection provides wind and precipitation
+  exposure; from 2000 it also provides flood exposure based on places named in news
+  reports of flooding. A single query function is complemented by helpers for exploring
+  the available administrative units and storms, version manifests for reproducible
+  retrieval, a managed on-disk cache, and static and interactive maps. Published exposure
+  values are returned as they are; nothing is recomputed.
 authors:
 - family-names: Chillrud
   given-names: Lawrence G.
+  email: chili@u.northwestern.edu
   orcid: https://orcid.org/0000-0003-0727-0161
 - family-names: Jiang
   given-names: Lingke
 - family-names: Abid
   given-names: Majd
+  orcid: https://orcid.org/0009-0009-8065-7101
 - family-names: Anderson
   given-names: G. Brooke
 - family-names: Parks
@@ -35,16 +37,17 @@ authors:
   orcid: https://orcid.org/0000-0002-7916-1717
 preferred-citation:
   type: manual
-  title: 'gtropic: Retrieve, Filter, and Plot G-TROPIC Global Tropical Cyclone Exposure
-    Data (1980-Present)'
+  title: 'gtropic: Access and Plot ''G-TROPIC'' Tropical Cyclone Exposure Data'
   authors:
   - family-names: Chillrud
     given-names: Lawrence G.
     orcid: https://orcid.org/0000-0003-0727-0161
+    email: chili@u.northwestern.edu
   - family-names: Jiang
     given-names: Lingke
   - family-names: Abid
     given-names: Majd
+    orcid: https://orcid.org/0009-0009-8065-7101
   - family-names: Anderson
     given-names: G. Brooke
   - family-names: Parks
@@ -57,10 +60,10 @@ preferred-citation:
 repository-code: https://github.com/sparklabnyc/gtropic
 url: https://sparklabnyc.github.io/gtropic/
 contact:
-- family-names: Parks
-  given-names: Robbie M.
-  email: robbie.parks@columbia.edu
-  orcid: https://orcid.org/0000-0002-7916-1717
+- family-names: Chillrud
+  given-names: Lawrence G.
+  email: chili@u.northwestern.edu
+  orcid: https://orcid.org/0000-0003-0727-0161
 references:
 - type: generic
   title: 'G-TROPIC: Historical Data (1980-present)'
