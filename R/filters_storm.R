@@ -410,11 +410,16 @@ storm_name_genesis_years <- function(season_years) {
 #' @param storm_metadata Loaded metadata with a `.gtropic_file_year` column
 #'   recording which yearly file each row came from.
 #' @param years The years that were scanned.
+#' @param call Environment reported by the warning.
 #'
 #' @return A list with `years` (possibly widened) and `violated` (logical).
 #' @keywords internal
 #' @noRd
-assert_genesis_year_convention <- function(storm_metadata, years) {
+assert_genesis_year_convention <- function(
+  storm_metadata,
+  years,
+  call = rlang::caller_env()
+) {
   if (
     nrow(storm_metadata) == 0L ||
       !".gtropic_file_year" %in% names(storm_metadata)
@@ -444,13 +449,17 @@ assert_genesis_year_convention <- function(storm_metadata, years) {
     as.character(storm_metadata$STORM_ID[mismatch])
   ))
 
-  cli::cli_warn(c(
-    "The published storm-to-year file assignment does not match the expected
-     genesis-year convention.",
-    "!" = "{length(offenders)} storm{?s} affected: {truncate_display(offenders)}",
-    i = "Widening the year scan by one year in each direction so no storms are
-         silently dropped. Results remain correct but the query will be slower."
-  ))
+  cli::cli_warn(
+    c(
+      "The published storm-to-year file assignment does not match the expected
+       genesis-year convention.",
+      "!" = "{length(offenders)} storm{?s} affected: {truncate_display(offenders)}",
+      i = "Widening the year scan by one year in each direction so no storms
+           are silently dropped. Results remain correct but the query will be
+           slower."
+    ),
+    call = call
+  )
 
   widened <- seq.int(min(years) - 1L, max(years) + 1L)
   list(years = widened, violated = TRUE)

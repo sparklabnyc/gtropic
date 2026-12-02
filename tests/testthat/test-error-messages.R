@@ -56,8 +56,7 @@ test_that("a rejected manifest says which field is wrong", {
   expect_snapshot(gtropic_data(manifest = bad), error = TRUE)
 })
 
-# These fail before any request is made. (A malformed `date_range` is only
-# rejected after dataset discovery, so it is not snapshotted here; see O12.)
+# These fail before any request is made.
 test_that("common argument errors in exported functions read well", {
   local_reproducible_output(width = 80)
   expect_snapshot(gtropic_manifest(list()), error = TRUE)
@@ -65,4 +64,53 @@ test_that("common argument errors in exported functions read well", {
   # installed (without it, the default leaves out "geometry" with a message).
   expect_snapshot(gtropic_data(tables = "wind", quiet = "yes"), error = TRUE)
   expect_snapshot(gtropic_data(tables = "winds"), error = TRUE)
+})
+
+# Dates, the polygon and the geometry packages are checked before discovery
+# contacts the server; discovery is mocked to fail if it is reached.
+test_that("argument errors in gtropic_data() come before any request", {
+  local_reproducible_output(width = 80)
+  local_mocked_bindings(discover_datasets = function(...) {
+    stop("discovery must not run")
+  })
+  expect_snapshot(
+    gtropic_data(date_range = 2001:2003, tables = "wind"),
+    error = TRUE
+  )
+  expect_snapshot(
+    gtropic_data(date_range = c(2005, 2004), tables = "wind"),
+    error = TRUE
+  )
+})
+
+test_that("an unusable polygon is rejected before any request", {
+  skip_if_not_installed("sf")
+  local_reproducible_output(width = 80)
+  local_mocked_bindings(discover_datasets = function(...) {
+    stop("discovery must not run")
+  })
+  expect_snapshot(
+    gtropic_data(polygon = "Example Coast", tables = "wind"),
+    error = TRUE
+  )
+})
+
+# Errors and warnings raised while the data are assembled name the function
+# the user called, not an internal helper.
+test_that("errors and warnings from assembling a result name gtropic_data()", {
+  local_reproducible_output(width = 80)
+  withr::local_options(rlib_warning_verbosity = "verbose")
+  local_golden_collection()
+  q <- function(...) {
+    gtropic_data(..., cache = FALSE, quiet = TRUE, confirm = FALSE)
+  }
+  expect_snapshot(q(ADM2_NAME = "Nowhere", tables = "wind"), error = TRUE)
+  expect_snapshot(q(date_range = 1990, tables = "wind"), error = TRUE)
+  expect_snapshot(
+    res <- q(
+      WHO_ENTITY = "United States",
+      date_range = c("2002-01-01", "2003-12-31"),
+      tables = c("wind", "flood")
+    )
+  )
 })

@@ -89,3 +89,65 @@
       ! Unknown table in `tables`: "winds".
       i Valid values are "wind", "precip", "flood", "pop", "adm2", "codebook", "zero_pairs", "tracks", "geometry", and "storm_metadata".
 
+# argument errors in gtropic_data() come before any request
+
+    Code
+      gtropic_data(date_range = 2001:2003, tables = "wind")
+    Condition
+      Error in `gtropic_data()`:
+      ! `date_range` must have one or two elements.
+      x Got 3.
+      i For example `date_range = 2005`, `date_range = c("2005-08-01", "2005-09-30")` or `date_range = c(2005, 2010)`.
+
+---
+
+    Code
+      gtropic_data(date_range = c(2005, 2004), tables = "wind")
+    Condition
+      Error in `gtropic_data()`:
+      ! `date_range` is reversed.
+      x Start "2005-01-01" is after end "2004-12-31".
+      i Supply the earlier date first.
+
+# an unusable polygon is rejected before any request
+
+    Code
+      gtropic_data(polygon = "Example Coast", tables = "wind")
+    Condition
+      Error in `gtropic_data()`:
+      ! `polygon` must be an <sf> or <sfc> object.
+      x Got <character>.
+      i Read a shapefile or GeoPackage with `sf::st_read()`.
+
+# errors and warnings from assembling a result name gtropic_data()
+
+    Code
+      q(ADM2_NAME = "Nowhere", tables = "wind")
+    Condition
+      Error in `gtropic_data()`:
+      ! 1 value in `ADM2_NAME` did not match any ADM2 unit.
+      x "Nowhere" - no close match found
+      i See `gtropic_adm2()` for the full list of valid values.
+
+---
+
+    Code
+      q(date_range = 1990, tables = "wind")
+    Condition
+      Error in `gtropic_data()`:
+      ! No published storm year matches the query.
+      i Storm years come from `date_range`, `date_list` and the year in `STORM_NAME`; the collection covers 2001-2003.
+      i Run `gtropic_years()` to see what is published.
+
+---
+
+    Code
+      res <- q(WHO_ENTITY = "United States", date_range = c("2002-01-01",
+        "2003-12-31"), tables = c("wind", "flood"))
+    Condition
+      Warning in `gtropic_data()`:
+      The raw flood data from Groundsource consists of polygons of places named in news reports about flooding, rather than detailed flood maps.
+      ! As noted by Groundsource, flood data is both spatially and temporally biased, such that flood events in regions and time periods with more accurate reporting are over-represented while those lacking in news coverage are under-represented.
+      i As such, care should be taken when interpreting and utilizing G-TROPIC flood exposure metrics. See `?gtropic_known_limitations`.
+      This warning is displayed once per session.
+

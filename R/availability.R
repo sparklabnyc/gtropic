@@ -189,15 +189,17 @@ availability_reaches <- function(coverage, threshold) {
 #' call. The full detail stays in the result's diagnostics.
 #'
 #' @param messages Output of `availability_warnings()`.
+#' @param call Environment reported by the warnings.
 #' @return `messages`, invisibly.
 #' @keywords internal
 #' @noRd
-warn_availability <- function(messages) {
+warn_availability <- function(messages, call = rlang::caller_env()) {
   for (nm in names(messages)) {
     msg <- messages[[nm]]
     gtropic_warn(
       "{msg}",
       class = "gtropic_warning_availability",
+      call = call,
       .frequency = "once",
       .frequency_id = paste0("gtropic_availability_", nm)
     )

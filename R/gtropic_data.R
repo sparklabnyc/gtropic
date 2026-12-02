@@ -372,7 +372,7 @@ gtropic_data <- function(
   }
   args$resolved_query <- manifest_query_from_args(args)
 
-  assemble_gtropic_data(args, call = call)
+  assemble_gtropic_data(args, call = call, error_call = rlang::current_env())
 }
 
 #' Reject conflicting data-shaping arguments on manifest replay

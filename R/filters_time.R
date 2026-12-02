@@ -217,14 +217,17 @@ resolve_date_order <- function(
   rejected <- setdiff(feasible, chosen)
   example <- lubridate::parse_date_time(candidates[1], orders = chosen)
 
-  cli::cli_warn(c(
-    "Date{?s} {.val {candidates}} {?is/are} ambiguous.",
-    i = "Interpreting as {.val {chosen}}, so {.val {candidates[1]}} means
-         {.val {format(as.Date(example))}}.",
-    i = "Rejected alternative{?s}: {.val {rejected}}.",
-    i = 'Set {.arg date_format} to be explicit, e.g.
-         {.code date_format = "{rejected[1]}"}.'
-  ))
+  cli::cli_warn(
+    c(
+      "Date{?s} {.val {candidates}} {?is/are} ambiguous.",
+      i = "Interpreting as {.val {chosen}}, so {.val {candidates[1]}} means
+           {.val {format(as.Date(example))}}.",
+      i = "Rejected alternative{?s}: {.val {rejected}}.",
+      i = 'Set {.arg date_format} to be explicit, e.g.
+           {.code date_format = "{rejected[1]}"}.'
+    ),
+    call = call
+  )
 
   list(order = chosen, ambiguous = TRUE)
 }

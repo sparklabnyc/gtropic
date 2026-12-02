@@ -122,29 +122,20 @@ resolve_geography <- function(
   )
 }
 
-#' Resolve polygon membership across years
+#' Check a polygon filter and bring it to EPSG:4326
 #'
-#' `POP_CENTROID_LAT`/`LON` live in the yearly `pop` files and move over time,
-#' so membership in a polygon is year-dependent. The rule is inclusive: an ADM2
-#' is in if its centroid falls inside the polygon in *any* year the query spans.
-#' Anything else would make a unit blink in and out of a time series.
+#' Needs no data, so `gtropic_data()` runs it before contacting the server.
 #'
 #' @param polygon `sf` or `sfc` object.
-#' @param pop_by_year Named list of yearly `pop` tables.
-#' @param candidate_ids ADM2 ids surviving the named filters.
 #' @param reproject Whether to transform to EPSG:4326.
-#' @param quiet Suppress the informational message.
 #' @param call Calling environment.
 #'
-#' @return A list with `adm2_ids`, `inconsistent` and `warnings`.
+#' @return `polygon`, in EPSG:4326.
 #' @keywords internal
 #' @noRd
-resolve_polygon <- function(
+check_polygon <- function(
   polygon,
-  pop_by_year,
-  candidate_ids,
   reproject = TRUE,
-  quiet = FALSE,
   call = rlang::caller_env()
 ) {
   check_installed_geo(what = "The {.arg polygon} filter", call = call)
@@ -187,6 +178,36 @@ resolve_polygon <- function(
     }
     polygon <- sf::st_transform(polygon, 4326)
   }
+
+  polygon
+}
+
+#' Resolve polygon membership across years
+#'
+#' `POP_CENTROID_LAT`/`LON` live in the yearly `pop` files and move over time,
+#' so membership in a polygon is year-dependent. The rule is inclusive: an ADM2
+#' is in if its centroid falls inside the polygon in *any* year the query spans.
+#' Anything else would make a unit blink in and out of a time series.
+#'
+#' @param polygon `sf` or `sfc` object.
+#' @param pop_by_year Named list of yearly `pop` tables.
+#' @param candidate_ids ADM2 ids surviving the named filters.
+#' @param reproject Whether to transform to EPSG:4326.
+#' @param quiet Suppress the informational message.
+#' @param call Calling environment.
+#'
+#' @return A list with `adm2_ids`, `inconsistent` and `warnings`.
+#' @keywords internal
+#' @noRd
+resolve_polygon <- function(
+  polygon,
+  pop_by_year,
+  candidate_ids,
+  reproject = TRUE,
+  quiet = FALSE,
+  call = rlang::caller_env()
+) {
+  polygon <- check_polygon(polygon, reproject, call = call)
 
   if (is.null(pop_by_year) || length(pop_by_year) == 0L) {
     cli::cli_abort(
@@ -260,7 +281,8 @@ resolve_polygon <- function(
         i = "{cli::qty(length(inconsistent))}{?It was/They were} included. The
            full vector is available via {.code gtropic_diagnostics()}."
       ),
-      class = "gtropic_warning_polygon"
+      class = "gtropic_warning_polygon",
+      call = call
     )
   }
 

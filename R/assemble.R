@@ -319,17 +319,43 @@ fetch_context <- function(
 #'
 #' @param args Validated argument list from `gtropic_data()`.
 #' @param call The matched call, stored on the result.
+#' @param error_call Environment reported by errors and warnings: the frame of
+#'   `gtropic_data()`, so messages name the function the user called rather
+#'   than an internal helper.
 #'
 #' @return A `gtropic_data` object.
 #' @keywords internal
 #' @noRd
-assemble_gtropic_data <- function(args, call = NULL) {
+assemble_gtropic_data <- function(
+  args,
+  call = NULL,
+  error_call = rlang::caller_env()
+) {
   quiet <- args$quiet
+
+  # --- 0. checks that need no request ----------------------------------------
+  # Malformed dates, an unusable polygon or missing geometry packages fail here,
+  # before discovery contacts the server or anything is downloaded.
+  date_spec <- parse_date_input(
+    args$date_range,
+    args$date_list,
+    args$date_format,
+    call = error_call
+  )
+  if (!is.null(args$polygon)) {
+    check_polygon(args$polygon, args$reproject, call = error_call)
+  }
+  if ("geometry" %in% args$tables) {
+    check_installed_geo(what = "The geometry table", call = error_call)
+  }
 
   # --- 1-2. options, versions, discovery ----------------------------------
   cache <- cache_resolve(args$cache, quiet = quiet)
   if (isTRUE(args$offline) && !isTRUE(cache$enabled)) {
-    cli::cli_abort("{.code offline = TRUE} requires an enabled cache.")
+    cli::cli_abort(
+      "{.code offline = TRUE} requires an enabled cache.",
+      call = error_call
+    )
   }
 
   if (!is.null(args$manifest)) {
@@ -344,7 +370,7 @@ assemble_gtropic_data <- function(args, call = NULL) {
     )
     discovery <- discovery_from_manifest(args$manifest)
   } else {
-    versions <- resolve_versions(args$version)
+    versions <- resolve_versions(args$version, call = error_call)
     discovery <- discover_datasets(
       versions,
       quiet = quiet,
@@ -369,13 +395,7 @@ assemble_gtropic_data <- function(args, call = NULL) {
   # everything it needs, and never removes the files it used.
   on.exit(cache_manage_ctx(ctx), add = TRUE)
 
-  date_spec <- parse_date_input(
-    args$date_range,
-    args$date_list,
-    args$date_format
-  )
-
-  scope <- resolve_scope(args, ctx, date_spec)
+  scope <- resolve_scope(args, ctx, date_spec, call = error_call)
 
   # --- 6. file plan and guardrail -------------------------------------------
   # Precip and flood years are unknown until the windows exist, so the estimate
@@ -402,7 +422,7 @@ assemble_gtropic_data <- function(args, call = NULL) {
     quiet = quiet
   )
 
-  hazards <- fetch_hazards(args, ctx, scope, date_spec)
+  hazards <- fetch_hazards(args, ctx, scope, date_spec, call = error_call)
   ancillary <- fetch_ancillary(args, ctx, scope, hazards)
   build_result(args, ctx, scope, hazards, ancillary, date_spec, call)
 }
@@ -412,13 +432,14 @@ assemble_gtropic_data <- function(args, call = NULL) {
 #' @param args Validated argument list from `gtropic_data()`.
 #' @param ctx Fetch context.
 #' @param date_spec Output of `parse_date_input()`.
+#' @param call Environment reported by errors and warnings.
 #'
 #' @return A list with `candidate_years`, `adm2` (or `NULL`), `geo`,
 #'   `storm_metadata` (tagged with `.gtropic_file_year`), `storm_ids`,
 #'   `storm_years` and `warnings`.
 #' @keywords internal
 #' @noRd
-resolve_scope <- function(args, ctx, date_spec) {
+resolve_scope <- function(args, ctx, date_spec, call = rlang::caller_env()) {
   discovery <- ctx$discovery
   warnings <- list()
 
@@ -499,7 +520,8 @@ resolve_scope <- function(args, ctx, date_spec) {
       filters = args$geo_filters,
       polygon = args$polygon,
       reproject = args$reproject,
-      quiet = args$quiet
+      quiet = args$quiet,
+      call = call
     )
   } else {
     list(
@@ -518,17 +540,36 @@ resolve_scope <- function(args, ctx, date_spec) {
     tag_year = TRUE
   )
   if (is.null(storm_metadata)) {
+    if (length(candidate_years) == 0L) {
+      published <- range(discovery$year_index$year)
+      gtropic_abort(
+        c(
+          "No published storm year matches the query.",
+          i = "Storm years come from {.arg date_range}, {.arg date_list} and
+               the year in {.arg STORM_NAME}; the collection covers
+               {published[1]}-{published[2]}.",
+          i = "Run {.code gtropic_years()} to see what is published."
+        ),
+        class = "gtropic_error_no_match",
+        call = call
+      )
+    }
     gtropic_abort(
       c(
         "No storm metadata was found for year{?s} {.val {candidate_years}}.",
         i = "Check the date filters, or run {.code gtropic_years()} to see what
            is published."
       ),
-      class = "gtropic_error_no_match"
+      class = "gtropic_error_no_match",
+      call = call
     )
   }
 
-  assertion <- assert_genesis_year_convention(storm_metadata, candidate_years)
+  assertion <- assert_genesis_year_convention(
+    storm_metadata,
+    candidate_years,
+    call = call
+  )
   if (assertion$violated) {
     warnings$genesis_year_convention <-
       "Storm year-file assignment violated the genesis-year convention; the
@@ -560,7 +601,8 @@ resolve_scope <- function(args, ctx, date_spec) {
     date_spec,
     args$storm_filters,
     excluded_lookup,
-    warn_ambiguous_name = is.null(args$manifest)
+    warn_ambiguous_name = is.null(args$manifest),
+    call = call
   )
   storm_metadata <- storm_metadata[
     storm_metadata$STORM_ID %in% storm_ids,
@@ -585,6 +627,7 @@ resolve_scope <- function(args, ctx, date_spec) {
 #' @param ctx Fetch context.
 #' @param scope Output of `resolve_scope()`.
 #' @param date_spec Output of `parse_date_input()`.
+#' @param call Environment reported by warnings.
 #'
 #' @return A list with `wind`, `zero`, `links`, `adm2_ids` (the resolved ADM2
 #'   ids, derived from the pair files when no geography filter was given),
@@ -592,7 +635,13 @@ resolve_scope <- function(args, ctx, date_spec) {
 #'   `scoped_links`, `availability`, `precip`, `flood` and `warnings`.
 #' @keywords internal
 #' @noRd
-fetch_hazards <- function(args, ctx, scope, date_spec) {
+fetch_hazards <- function(
+  args,
+  ctx,
+  scope,
+  date_spec,
+  call = rlang::caller_env()
+) {
   storm_ids <- scope$storm_ids
   storm_years <- scope$storm_years
   adm2_ids <- scope$geo$adm2_ids
@@ -732,7 +781,7 @@ fetch_hazards <- function(args, ctx, scope, date_spec) {
   )
   availability_messages <- availability_warnings(availability)
   warnings <- c(warnings, availability_messages)
-  warn_availability(availability_messages)
+  warn_availability(availability_messages, call = call)
 
   precip <- NULL
   if ("precip" %in% args$tables) {
@@ -754,7 +803,7 @@ fetch_hazards <- function(args, ctx, scope, date_spec) {
     )
     if (length(precip_missing_ids)) {
       warnings$precip_all_missing_adm2_ids <- precip_missing_ids
-      warn_precip_all_missing(precip_missing_ids)
+      warn_precip_all_missing(precip_missing_ids, call = call)
     }
   }
 
@@ -773,7 +822,7 @@ fetch_hazards <- function(args, ctx, scope, date_spec) {
     }
     if (!is.null(flood) && nrow(flood) > 0L) {
       warnings$flood_reports <- FLOOD_REPORTS_NOTE
-      warn_flood_reports()
+      warn_flood_reports(call = call)
     }
   }
 

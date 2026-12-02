@@ -125,6 +125,12 @@
   (`metric = "PROP_AREA_IN_FLOOD_REPORT"`) to map the share. Yes/no keys
   (`binary = TRUE`) now centre each class label under its colour.
 
+* Errors and warnings raised by `gtropic_data()` name `gtropic_data()`, not
+  the internal helper that found the problem (for example
+  `Error in resolve_scope()`). Malformed dates, an unusable `polygon`, and
+  `tables = "geometry"` without the geospatial packages are now reported
+  before the server is contacted or anything is downloaded.
+
 * Interactive map popups round values and storm distances to one decimal
   place. Flood shares keep two significant figures, so a small reported share
   does not read as 0.
@@ -211,6 +217,10 @@
   functions: "must be a single `TRUE` or `FALSE` value".
 
 ## Bug fixes
+
+* A date filter that matches no published year (for example
+  `date_range = 1990` when the collection starts later) now says so, instead
+  of "No storm metadata was found for years .".
 
 * The download estimate printed before a retrieval no longer reads
   "Retrieving 3 files (11.4 MB) ; ." when nothing is cached, or puts a space
