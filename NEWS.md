@@ -1,5 +1,11 @@
 # gtropic 0.0.0.9002
 
+* Initial CRAN submission.
+
+The sections below list what changed since the development versions
+(0.0.0.9xxx) installed from GitHub. If you used one of them, read the breaking
+changes first.
+
 ## Breaking changes
 
 * `summary()` of a `gtropic_data` result now returns an object of class

@@ -37,7 +37,7 @@ authors:
   orcid: https://orcid.org/0000-0002-7916-1717
 preferred-citation:
   type: manual
-  title: 'gtropic: Access and Plot ''G-TROPIC'' Tropical Cyclone Exposure Data'
+  title: 'gtropic: Access and Plot G-TROPIC Tropical Cyclone Exposure Data'
   authors:
   - family-names: Chillrud
     given-names: Lawrence G.

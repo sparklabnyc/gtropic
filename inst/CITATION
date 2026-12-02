@@ -1,5 +1,5 @@
-# Plan 01 INFRA-14; curated before release by Plan 06 CRAN-14. CITATION.cff is
-# generated from this file and DESCRIPTION (see .github/workflows/citation-cff.yaml).
+# CITATION.cff is generated from this file and DESCRIPTION with
+# cffr::cff_write(); .github/workflows/citation-cff.yaml checks it is current.
 citHeader(
   "To cite gtropic in publications, please cite both the package and the",
   "G-TROPIC data. gtropic_manifest() lists the datasets and versions behind",
@@ -10,7 +10,8 @@ citHeader(
 bibentry(
   bibtype = "Manual",
   key = "gtropic",
-  title = paste0("gtropic: ", gsub("\\s+", " ", meta$Title)),
+  # The quotes CRAN asks for around 'G-TROPIC' are not part of the title.
+  title = paste0("gtropic: ", gsub("'", "", gsub("\\s+", " ", meta$Title))),
   author = c(
     person("Lawrence G.", "Chillrud", comment = c(ORCID = "0000-0003-0727-0161")),
     person("Lingke", "Jiang"),
