@@ -23,8 +23,8 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       # no-commit-to-branch guards local commits only; a push to main checks
-      # out main. spell-check joins once CRAN-13 commits inst/WORDLIST.
-      SKIP: no-commit-to-branch,spell-check
+      # out main.
+      SKIP: no-commit-to-branch
       # pre-commit runs R with --vanilla, which ignores the repositories that
       # setup-r configures, so point renv at binary packages directly.
       RENV_CONFIG_REPOS_OVERRIDE: https://packagemanager.posit.co/cran/__linux__/noble/latest
