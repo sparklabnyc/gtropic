@@ -181,7 +181,10 @@ test_that("short categorical and continuous key strips keep their width", {
   few <- plot_metric_key_layout(NULL, bbox, 3L, categorical = TRUE)
   expect_equal(range(few$x), c(34, 72))
   many <- plot_metric_key_layout(NULL, bbox, 12L, categorical = TRUE)
-  expect_equal(range(many$x), c(5, 95))
+  expect_equal(range(many$x), c(10, 90))
+  # Yes/no strips have two long labels, so their tiles sit further apart.
+  yes_no <- plot_metric_key_layout(NULL, bbox, 2L, binary = TRUE)
+  expect_equal(range(yes_no$x), c(30, 76))
 })
 
 test_that("Saffir-Simpson keys accept equivalent metre-per-second units", {

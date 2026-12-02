@@ -141,7 +141,9 @@ changes first.
   continuation lines indented, so a long line (such as the description of a
   categorical key, or two dataset DOIs) is no longer cut off at the edge of
   the figure. A categorical key drawn inside the panel widens with the number
-  of categories, so labels such as "Cat 1" to "Cat 5" no longer overlap.
+  of categories, so labels such as "Cat 1" to "Cat 5" no longer overlap, and
+  the two labels of a yes/no key ("No flood reported", "Flood reported") sit
+  further apart.
 
 * Interactive map popups round values and storm distances to one decimal
   place. Flood shares keep two significant figures, so a small reported share

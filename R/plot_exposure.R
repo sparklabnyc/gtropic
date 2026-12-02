@@ -181,7 +181,8 @@ plot_add_metric_key <- function(
     position,
     bbox,
     length(values),
-    categorical = categorical
+    categorical = categorical,
+    binary = !categorical && isTRUE(spec$binary)
   )
   key <- data.frame(
     x = layout$x,
@@ -270,19 +271,31 @@ plot_count_category <- function(
 #'
 #' A horizontal strip spans 38% of the panel width. A categorical strip labels
 #' every tile, so it widens with the number of categories (about 11% of the
-#' panel per category, at most 90%) to keep neighbouring labels apart.
+#' panel per category, at most 80%, within 10-90% of the panel) to keep
+#' neighbouring labels apart. A yes/no strip has two long labels ("No flood
+#' reported"), so its tiles are centred at 30% and 76%: far enough apart for
+#' the labels, and far enough from the edges that they are not cut off.
 #' @keywords internal
 #' @noRd
-plot_metric_key_layout <- function(position, bbox, n, categorical = FALSE) {
+plot_metric_key_layout <- function(
+  position,
+  bbox,
+  n,
+  categorical = FALSE,
+  binary = FALSE
+) {
   x_span <- bbox[3] - bbox[1]
   y_span <- bbox[4] - bbox[2]
   horizontal <- function(y, label_y) {
     from <- 0.34
     to <- 0.72
     if (isTRUE(categorical)) {
-      width <- min(0.9, max(to - from, 0.11 * n))
-      from <- min(max(0.05, 0.53 - width / 2), 0.95 - width)
+      width <- min(0.8, max(to - from, 0.11 * n))
+      from <- min(max(0.1, 0.53 - width / 2), 0.9 - width)
       to <- from + width
+    } else if (isTRUE(binary)) {
+      from <- 0.3
+      to <- 0.76
     }
     x <- seq(bbox[1] + x_span * from, bbox[1] + x_span * to, length.out = n)
     list(
