@@ -25,23 +25,36 @@ gtropic_adm2(
 
 ## Arguments
 
-- ADM2_NAME, ADM2_GROUP, WHO_ENTITY, WHO_REGION:
+- ADM2_NAME:
 
-  Optional character vectors used to restrict the lookup table. Values
-  are matched case-insensitively after normalizing whitespace. Multiple
-  values within an argument are combined with OR; filters supplied
-  through different arguments are combined with AND.
+  Optional character vector of ADM2 names, matched case-insensitively.
+
+- ADM2_GROUP:
+
+  Optional character vector of published ADM2 groupings, typically
+  country or territory codes, matched case-insensitively.
+
+- WHO_ENTITY:
+
+  Optional character vector of WHO entity names, matched
+  case-insensitively.
+
+- WHO_REGION:
+
+  Optional character vector of WHO region names or codes, matched
+  case-insensitively.
 
 - version:
 
-  Dataset version to use. The default, `":latest"`, uses the most recent
-  published version. See
-  [`gtropic_data()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_data.md)
-  for version formats.
+  Dataset version specification. Use `":latest"` (the default), a single
+  version applied to both datasets, or a named character vector such as
+  `c(historical = "2.0", current = "3.0")`. A pinned version reads the
+  files of that version, and the manifest records their file ids and
+  checksums.
 
 - cache:
 
-  Whether downloaded files may be cached. `NULL` uses
+  Whether downloaded source files may be cached. `NULL` uses
   `getOption("gtropic.cache_enabled")`; `TRUE` or `FALSE` overrides that
   setting for this call.
 
@@ -53,45 +66,21 @@ name, country or territory, and WHO regional classifications.
 
 ## See also
 
-[`gtropic_data()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_data.md),
-[`gtropic_storms()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_storms.md)
+Other discovery functions:
+[`gtropic_codebook()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_codebook.md),
+[`gtropic_excluded_storms()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_excluded_storms.md),
+[`gtropic_metrics()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_metrics.md),
+[`gtropic_storms()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_storms.md),
+[`gtropic_years()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_years.md)
 
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # interactive()
 # Review all available administrative units
 gtropic_adm2()
-#> # A tibble: 49,349 × 5
-#>    ADM2_ID                 ADM2_NAME        ADM2_GROUP WHO_ENTITY  WHO_REGION   
-#>    <chr>                   <chr>            <chr>      <chr>       <chr>        
-#>  1 17698898B68993560499599 Ab Band          AFG        Afghanistan Eastern Medi…
-#>  2 17698898B73770643817409 Ab Kamari        AFG        Afghanistan Eastern Medi…
-#>  3 17698898B14779938213850 Acheen           AFG        Afghanistan Eastern Medi…
-#>  4 17698898B23166050371692 Adraskan         AFG        Afghanistan Eastern Medi…
-#>  5 17698898B88187802806148 Ahmad Abad       AFG        Afghanistan Eastern Medi…
-#>  6 17698898B56570025970807 Ajristan         AFG        Afghanistan Eastern Medi…
-#>  7 17698898B62190249131225 Alasay           AFG        Afghanistan Eastern Medi…
-#>  8 17698898B14177024461677 Ali Khail (Jaji) AFG        Afghanistan Eastern Medi…
-#>  9 17698898B86734293398191 Aliabad          AFG        Afghanistan Eastern Medi…
-#> 10 17698898B28188212808936 Alingar          AFG        Afghanistan Eastern Medi…
-#> # ℹ 49,339 more rows
 
 # Find the identifiers used for units in the Philippines
 gtropic_adm2(WHO_ENTITY = "Philippines")
-#> # A tibble: 86 × 5
-#>    ADM2_ID                ADM2_NAME        ADM2_GROUP WHO_ENTITY  WHO_REGION    
-#>    <chr>                  <chr>            <chr>      <chr>       <chr>         
-#>  1 2640588B11393510524278 Abra             PHL        Philippines Western Pacif…
-#>  2 2640588B29392713909073 Agusan del Norte PHL        Philippines Western Pacif…
-#>  3 2640588B20221108717018 Agusan del Sur   PHL        Philippines Western Pacif…
-#>  4 2640588B21218366338371 Aklan            PHL        Philippines Western Pacif…
-#>  5 2640588B82697045094820 Albay            PHL        Philippines Western Pacif…
-#>  6 2640588B32523752073662 Antique          PHL        Philippines Western Pacif…
-#>  7 2640588B24165862747597 Apayao           PHL        Philippines Western Pacif…
-#>  8 2640588B82822310999177 Aurora           PHL        Philippines Western Pacif…
-#>  9 2640588B29921835743372 Basilan          PHL        Philippines Western Pacif…
-#> 10 2640588B97763445928490 Bataan           PHL        Philippines Western Pacif…
-#> # ℹ 76 more rows
-# }
+}
 ```

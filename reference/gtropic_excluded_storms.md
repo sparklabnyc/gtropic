@@ -15,7 +15,6 @@ closest approach, or date of exposure.
 ``` r
 gtropic_excluded_storms(
   date_range = NULL,
-  year = NULL,
   STORM_NAME = NULL,
   version = ":latest",
   cache = NULL
@@ -26,16 +25,13 @@ gtropic_excluded_storms(
 
 - date_range:
 
-  Optional vector of length two defining an inclusive range of storm
-  genesis dates. Bare years, year-month values, complete dates, and
-  `Date` or `POSIXct` values are accepted as described in
+  Optional vector of one or two endpoints defining an inclusive range of
+  storm genesis dates; a single value is used for both endpoints, so
+  `date_range = 2005` selects storms that formed in 2005. Bare years,
+  year-month values, complete dates, and `Date` or `POSIXct` values are
+  accepted as described in
   [`gtropic_data()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_data.md).
-
-- year:
-
-  Optional vector of storm genesis calendar years to retrieve. Ignored
-  when `date_range` is supplied. Years outside the published collection
-  are omitted.
+  Years outside the published collection are omitted.
 
 - STORM_NAME:
 
@@ -43,19 +39,20 @@ gtropic_excluded_storms(
   `Name-YYYY` form. Labels can duplicate across distinct `STORM_ID`s.
   Matching is case-insensitive; every supplied value must match an
   excluded-storm record. The suffix is the storm season; partitions for
-  genesis years `YYYY - 1` and `YYYY` are considered and combined with
-  an explicit genesis `year` or `date_range` filter using AND.
+  genesis years `YYYY - 1` and `YYYY` are considered and combined with a
+  `date_range` filter using AND.
 
 - version:
 
-  Dataset version to use. The default, `":latest"`, uses the most recent
-  published version. See
-  [`gtropic_data()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_data.md)
-  for version formats.
+  Dataset version specification. Use `":latest"` (the default), a single
+  version applied to both datasets, or a named character vector such as
+  `c(historical = "2.0", current = "3.0")`. A pinned version reads the
+  files of that version, and the manifest records their file ids and
+  checksums.
 
 - cache:
 
-  Whether downloaded files may be cached. `NULL` uses
+  Whether downloaded source files may be cached. `NULL` uses
   `getOption("gtropic.cache_enabled")`; `TRUE` or `FALSE` overrides that
   setting for this call.
 
@@ -69,29 +66,18 @@ years, a warning is issued and an empty tibble is returned.
 
 ## See also
 
+Other discovery functions:
+[`gtropic_adm2()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_adm2.md),
+[`gtropic_codebook()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_codebook.md),
+[`gtropic_metrics()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_metrics.md),
 [`gtropic_storms()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_storms.md),
-[`gtropic_data()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_data.md)
+[`gtropic_years()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_years.md)
 
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # interactive()
 # Review exclusion records for storms that formed during calendar year 2005
-gtropic_excluded_storms(year = 2005)
-#> # A tibble: 12 × 3
-#>    STORM_ID      STORM_NAME   STORM_GENESIS_DATE_UTC
-#>    <chr>         <chr>        <date>                
-#>  1 2005026S20040 Felapi-2005  2005-01-26            
-#>  2 2005027S18168 Lola-2005    2005-01-27            
-#>  3 2005103S08138 Unnamed-2005 2005-04-13            
-#>  4 2005110S17180 Sheila-2005  2005-04-20            
-#>  5 2005172N22069 Unnamed-2005 2005-06-21            
-#>  6 2005179N22088 Unnamed-2005 2005-06-27            
-#>  7 2005210N21088 Unnamed-2005 2005-07-29            
-#>  8 2005255N14113 Unnamed-2005 2005-09-12            
-#>  9 2005255N20088 Unnamed-2005 2005-09-12            
-#> 10 2005257N20069 Unnamed-2005 2005-09-14            
-#> 11 2005260N20091 Unnamed-2005 2005-09-17            
-#> 12 2005324N08085 Unnamed-2005 2005-11-20            
-# }
+gtropic_excluded_storms(date_range = 2005)
+}
 ```

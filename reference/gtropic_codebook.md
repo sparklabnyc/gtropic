@@ -15,10 +15,11 @@ gtropic_codebook(version = ":latest", cache = NULL)
 
 - version:
 
-  Dataset version to use. The default, `":latest"`, uses the most recent
-  published version. See
-  [`gtropic_data()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_data.md)
-  for version formats.
+  Dataset version specification. Use `":latest"` (the default), a single
+  version applied to both datasets, or a named character vector such as
+  `c(historical = "2.0", current = "3.0")`. A pinned version reads the
+  files of that version, and the manifest records their file ids and
+  checksums.
 
 - cache:
 
@@ -32,15 +33,18 @@ A nested list preserving the structure of the published JSON codebook.
 
 ## See also
 
-[`gtropic_data()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_data.md)
+Other discovery functions:
+[`gtropic_adm2()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_adm2.md),
+[`gtropic_excluded_storms()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_excluded_storms.md),
+[`gtropic_metrics()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_metrics.md),
+[`gtropic_storms()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_storms.md),
+[`gtropic_years()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_years.md)
 
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # interactive()
 codebook <- gtropic_codebook()
 names(codebook)
-#> [1] "codebook_version" "format"           "created_for"      "read_in_r"       
-#> [5] "notes"            "raw_sources"      "datasets"        
-# }
+}
 ```

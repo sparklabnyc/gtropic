@@ -9,7 +9,7 @@ accessing query metadata.
   : Retrieve tropical cyclone exposure data from G-TROPIC
 - [`gtropic_manifest()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_manifest.md)
   [`gtropic_filters()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_manifest.md)
-  [`gtropic_warnings()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_manifest.md)
+  [`gtropic_diagnostics()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_manifest.md)
   [`gtropic_availability()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_manifest.md)
   : Extract metadata from a G-TROPIC result
 - [`print(`*`<gtropic_data>`*`)`](https://sparklabnyc.github.io/gtropic/reference/print.gtropic_data.md)
@@ -17,9 +17,20 @@ accessing query metadata.
 - [`print(`*`<gtropic_filters>`*`)`](https://sparklabnyc.github.io/gtropic/reference/print.gtropic_filters.md)
   : Print resolved G-TROPIC filters
 - [`summary(`*`<gtropic_data>`*`)`](https://sparklabnyc.github.io/gtropic/reference/summary.gtropic_data.md)
+  [`print(`*`<summary.gtropic_data>`*`)`](https://sparklabnyc.github.io/gtropic/reference/summary.gtropic_data.md)
   : Summarize a G-TROPIC data result
 - [`print(`*`<gtropic_manifest>`*`)`](https://sparklabnyc.github.io/gtropic/reference/print.gtropic_manifest.md)
   : Print a G-TROPIC version manifest
+- [`gtropic_manifest_write()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_manifest_write.md)
+  [`gtropic_manifest_read()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_manifest_write.md)
+  : Save and load a manifest as JSON
+- [`format(`*`<gtropic_data>`*`)`](https://sparklabnyc.github.io/gtropic/reference/format.gtropic_data.md)
+  [`format(`*`<summary.gtropic_data>`*`)`](https://sparklabnyc.github.io/gtropic/reference/format.gtropic_data.md)
+  [`format(`*`<gtropic_manifest>`*`)`](https://sparklabnyc.github.io/gtropic/reference/format.gtropic_data.md)
+  [`format(`*`<gtropic_filters>`*`)`](https://sparklabnyc.github.io/gtropic/reference/format.gtropic_data.md)
+  : Format G-TROPIC objects as text
+- [`gtropic_example()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_example.md)
+  : Example G-TROPIC result
 
 ## Discovery
 
@@ -32,7 +43,7 @@ and column definitions.
   : List available tropical cyclones
 - [`gtropic_excluded_storms()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_excluded_storms.md)
   : List excluded tropical cyclones
-- [`gtropic_exposures()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_exposures.md)
+- [`gtropic_metrics()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_metrics.md)
   : List G-TROPIC exposure metrics
 - [`gtropic_years()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_years.md)
   : Report the temporal coverage of G-TROPIC
@@ -65,7 +76,7 @@ available G-TROPIC tables.
   : Plot G-TROPIC data as static or interactive maps
 - [`plot(`*`<gtropic_data>`*`)`](https://sparklabnyc.github.io/gtropic/reference/plot.gtropic_data.md)
   : Plot a G-TROPIC retrieval result
-- [`saffir_simpson()`](https://sparklabnyc.github.io/gtropic/reference/saffir_simpson.md)
+- [`gtropic_saffir_simpson()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_saffir_simpson.md)
   : Saffir-Simpson tropical-cyclone wind categories
 - [`theme_gtropic()`](https://sparklabnyc.github.io/gtropic/reference/theme_gtropic.md)
   : Publication defaults for G-TROPIC plots
@@ -80,10 +91,13 @@ available G-TROPIC tables.
 ## Configuration
 
 Options controlling the server, dataset identifiers, timeouts and the
-large query download guardrail.
+large query download guardrail, and the classes of the errors and
+warnings gtropic signals.
 
 - [`gtropic_options`](https://sparklabnyc.github.io/gtropic/reference/gtropic_options.md)
   : Options used by gtropic
+- [`gtropic_conditions`](https://sparklabnyc.github.io/gtropic/reference/gtropic_conditions.md)
+  : Conditions signalled by gtropic
 
 ## Data notes
 

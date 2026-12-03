@@ -22,7 +22,7 @@ gtropic_plot(
   count_unit = c("storms", "days"),
   facet_by = NULL,
   track = NULL,
-  track_map_key = saffir_simpson(),
+  track_map_key = gtropic_saffir_simpson(),
   track_labels = TRUE,
   track_interval = 6,
   track_legend_position = NULL,
@@ -38,7 +38,7 @@ gtropic_plot(
   title = NULL,
   subtitle = NULL,
   caption = NULL,
-  quiet = FALSE,
+  quiet = getOption("gtropic.quiet", FALSE),
   ...
 )
 ```
@@ -64,10 +64,12 @@ gtropic_plot(
   names to plot. The `metric`s are plotted in the order they are given.
   For `type = "exposure"`, `NULL` selects every available core metric in
   this order: `"VMAX_SUST_MS"`, `"PRECIP_MM"`, and
-  `"PROP_FLOODED_AREA"`. For `type = "count"`, it selects the first
-  available count default; `type = "track"` selects `"USA_WIND"`. Track
-  maps require exactly one of `"USA_WIND"` or `"USA_STATUS"`. See
-  [`gtropic_exposures()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_exposures.md)
+  `"PROP_AREA_IN_FLOOD_REPORT"`, the last drawn as a yes/no flood-report
+  panel (see Details); name it in `metric` to map the share itself. For
+  `type = "count"`, it selects the first available count default;
+  `type = "track"` selects `"USA_WIND"`. Track maps require exactly one
+  of `"USA_WIND"` or `"USA_STATUS"`. See
+  [`gtropic_metrics()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_metrics.md)
   for all available `metric`s available for plotting.
 
 - storm:
@@ -95,7 +97,7 @@ gtropic_plot(
   `"mean"`, or `"n"`. `aggregate = NULL` (the default) uses the
   metric-specific published default (see the `aggregate` column of the
   tables returned by
-  [`gtropic_exposures()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_exposures.md)
+  [`gtropic_metrics()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_metrics.md)
   for these defaults). A single value is recycled over `metric`;
   multiple values must either be in `metric` order or be named for every
   selected `metric`. Count maps always use `"n"` and reject another
@@ -113,26 +115,23 @@ gtropic_plot(
 
 - binary:
 
-  Logical; if `TRUE`, show exposure/count maps as exposed or not exposed
-  using `threshold`, rather than as a continuous value scale. Defaults
-  to `FALSE`. Ignored when `type = "track"`.
+  Logical; default `FALSE`. `TRUE` shows exposure and count maps as
+  exposed or not exposed, using `threshold`, instead of a continuous
+  scale; flood panels show "Flood reported" or "No flood reported". The
+  default exposure map's flood panel is yes/no even when
+  `binary = FALSE`. Ignored for track maps.
 
 - wind_categories:
 
-  Optional categorical exposure key or named list of keys. A key is a
-  data frame with `category`, numeric upper `threshold`, constant
-  `unit`, and `color` columns. It classifies aggregated ADM2 values,
-  retaining every key category in the static and interactive legends
-  even when unobserved. With multiple selected metrics, supply a
-  uniquely named list keyed by selected wind metric; a bare key is
-  allowed only for one selected metric. Keys must use the source
-  metric's unit; conventional spellings of meters per second, such as
-  `"m/s"` and `"meters per second"`, are treated as compatible. The
-  [`saffir_simpson()`](https://sparklabnyc.github.io/gtropic/reference/saffir_simpson.md)
-  key is allowed only for `VMAX_SUST_MS` with `aggregate = "max"`, where
-  it means a local sustained-wind equivalent, not a storm status. Other
-  wind metrics or aggregates require an explicitly custom key. Applies
-  only to non-binary exposure maps and wind metrics.
+  Optional key that classifies aggregated wind values into categories
+  instead of a continuous scale: a data frame with `category`, upper
+  `threshold`, constant `unit` and `color` columns, or a list of such
+  keys named by wind metric. `NULL` (the default) uses the continuous
+  scale. Applies only to non-binary exposure maps of wind metrics.
+  [`gtropic_saffir_simpson()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_saffir_simpson.md)
+  is allowed only for `VMAX_SUST_MS` with `aggregate = "max"`; see
+  [`vignette("plotting", package = "gtropic")`](https://sparklabnyc.github.io/gtropic/articles/plotting.md)
+  for the rules a custom key must follow.
 
 - count_unit:
 
@@ -158,7 +157,7 @@ gtropic_plot(
 
   A data frame defining the discrete color scale used when plotting
   track points. Defaults to the data frame returned by
-  [`saffir_simpson()`](https://sparklabnyc.github.io/gtropic/reference/saffir_simpson.md).
+  [`gtropic_saffir_simpson()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_saffir_simpson.md).
   The `track_map_key` must contain the following four columns:
   `category`, `threshold`, `unit`, and `color`. The `unit` column must
   contain a single, constant value, and can be one of: `"m/s"`,
@@ -175,10 +174,9 @@ gtropic_plot(
 
 - track_interval:
 
-  Interval in UTC hours at which track intensity points are displayed.
-  Can be `3` or `6` (the default). Paths always retain every
-  observation. `NULL` displays every point. This argument affects
-  `type = "track"` maps and enabled track overlays.
+  Hours (UTC) between displayed track intensity points: `6` (the
+  default), `3`, or `NULL` for every point. Paths always use every
+  observation. Affects track maps and track overlays.
 
 - track_legend_position:
 
@@ -190,10 +188,10 @@ gtropic_plot(
 
 - basemap:
 
-  The Installed Natural Earth layer to use for plotting. Must be one of
-  `"countries"` (the default), `"admin1"`, or `"none"`. No layers are
-  ever downloaded. `basemap = "admin1"` requires the optional
-  `rnaturalearthhires` package.
+  Natural Earth background layer: `"countries"` (the default),
+  `"admin1"` or `"none"`. Layers come from installed packages and are
+  never downloaded; `"admin1"` needs the optional `rnaturalearthhires`
+  package.
 
 - bbox:
 
@@ -205,9 +203,8 @@ gtropic_plot(
 
 - expand:
 
-  Nonnegative geographic-degree padding added to each side of the map
-  extent after `bbox` is resolved. Latitude limits are constrained to
-  -90–90 degrees. Defaults to 2.
+  Padding (degrees, 0 or more) added to each side of the map extent;
+  default 2. Latitude limits stay within -90 to 90.
 
 - crs:
 
@@ -262,15 +259,16 @@ gtropic_plot(
 
 - quiet:
 
-  Logical; if `FALSE` (the default), report data-preparation progress.
+  Logical; if `FALSE`, report data-preparation progress. Defaults to
+  `getOption("gtropic.quiet", FALSE)`.
 
 - ...:
 
-  Named arguments passed to
+  For static exposure and count maps, named arguments passed to
   [`ggplot2::geom_sf()`](https://ggplot2.tidyverse.org/reference/ggsf.html)
-  for static exposure or count polygons, or to
-  [`leaflet::addPolygons()`](https://rstudio.github.io/leaflet/reference/map-layers.html)
-  for interactive polygons. Track plots accept no additional arguments.
+  for the ADM2 polygons. For interactive maps, named arguments passed to
+  [`leaflet::addPolygons()`](https://rstudio.github.io/leaflet/reference/map-layers.html).
+  Track plots accept none.
 
 ## Value
 
@@ -290,9 +288,57 @@ source-data limitation, track-interval, and plotting-CRS lines as
 applicable. Hazard radii and windows are derived from rows that
 contributed to the plot.
 
+Flood rows record places named in news reports about flooding, not
+mapped flood extent
+([gtropic_known_limitations](https://sparklabnyc.github.io/gtropic/reference/gtropic_known_limitations.md)).
+A yes/no flood panel therefore shows "Flood reported" when at least one
+report's place covers a share of the unit above the threshold (default:
+more than 0) in a matched storm's flood window, and "No flood reported"
+when the unit was in a storm's flood field, its window lies inside the
+Groundsource record (2000-01-01 to 2026-01-22) and no report matched.
+Units whose windows fall outside the record have no flood data and are
+shown as missing.
+
 Track paths are drawn from every supplied observation. By default,
 constant- size points use
-[`saffir_simpson()`](https://sparklabnyc.github.io/gtropic/reference/saffir_simpson.md)
+[`gtropic_saffir_simpson()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_saffir_simpson.md)
 categories derived from `USA_WIND`, which is published in knots and
 converted to the map key's unit before classification. An explicit
 `metric = "USA_STATUS"` retains the status-color display.
+
+## Arguments by purpose
+
+- **What to plot:** `data`, `type`, `metric`, `storm`, `adm2`,
+  `aggregate`, `threshold`, `binary`, `wind_categories`, `count_unit`,
+  `facet_by`.
+
+- **Tracks:** `track`, `track_map_key`, `track_labels`,
+  `track_interval`, `track_legend_position`.
+
+- **Map frame:** `basemap`, `bbox`, `expand`, `crs`, `interactive`.
+
+- **Appearance:** `palette`, `direction`, `gridlines`, `make_valid`,
+  `title`, `subtitle`, `caption`, `quiet`, `...`.
+
+## See also
+
+Other plotting functions:
+[`gtropic_basemap()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_basemap.md),
+[`gtropic_saffir_simpson()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_saffir_simpson.md),
+[`gtropic_save()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_save.md),
+[`plot.gtropic_data()`](https://sparklabnyc.github.io/gtropic/reference/plot.gtropic_data.md),
+[`scale_fill_gtropic_c()`](https://sparklabnyc.github.io/gtropic/reference/scale_fill_gtropic_c.md),
+[`theme_gtropic()`](https://sparklabnyc.github.io/gtropic/reference/theme_gtropic.md)
+
+## Examples
+
+``` r
+x <- gtropic_example()
+
+# Exposure map of maximum sustained wind
+gtropic_plot(x, metric = "VMAX_SUST_MS", basemap = "none")
+
+
+# Track map
+gtropic_plot(x, type = "track", basemap = "none")
+```

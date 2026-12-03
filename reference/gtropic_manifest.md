@@ -10,6 +10,20 @@ manifest to a later
 [`gtropic_data()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_data.md)
 call requests those same source files, provided they remain available.
 
+Every file is checked against its published checksum when it is
+downloaded and again before a cached copy is used; the manifest records
+each checksum and its algorithm (`checksum_type`). The checksums are
+published by the same server as the files, and are usually MD5, so they
+detect truncated or corrupted transfers and silent changes to a
+published file, but they do not prove who published it.
+
+To keep or share a manifest, save it as JSON with
+[`gtropic_manifest_write()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_manifest_write.md).
+A manifest saved with [`saveRDS()`](https://rdrr.io/r/base/readRDS.html)
+works too, but [`readRDS()`](https://rdrr.io/r/base/readRDS.html) can
+run code hidden in the file, so only read `.rds` files from people you
+trust.
+
 `gtropic_filters()` reports the filters as resolved by the package,
 including selected ADM2 and storm identifiers, genesis-date bounds,
 years represented by the selected storms, the wind radius, and
@@ -18,7 +32,7 @@ transparent reporting and quality assurance in downstream analyses.
 Resolved storm identifiers are unique `STORM_ID` values, the preferred
 keys for reproducible joins and grouping.
 
-`gtropic_warnings()` returns diagnostic details retained with the
+`gtropic_diagnostics()` returns diagnostic details retained with the
 result. This can include complete values that were abbreviated in a
 console warning, such as ADM2 units whose polygon membership varied over
 time. It is not a log of every warning that may have been emitted during
@@ -35,7 +49,7 @@ gtropic_manifest(x)
 
 gtropic_filters(x)
 
-gtropic_warnings(x)
+gtropic_diagnostics(x)
 
 gtropic_availability(x)
 ```
@@ -51,49 +65,57 @@ gtropic_availability(x)
 `gtropic_manifest()` returns an object of class `gtropic_manifest`.
 `gtropic_filters()` returns a named `gtropic_filters` list of resolved
 query settings. List elements retain their complete values; printing
-shows a compact preview. `gtropic_warnings()` returns a named list of
+shows a compact preview. `gtropic_diagnostics()` returns a named list of
 recorded diagnostics, which is empty when none were retained.
 `gtropic_availability()` returns a named list of source availability and
 coverage metadata.
 
 ## See also
 
-[`gtropic_data()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_data.md)
+Other retrieval functions:
+[`gtropic_data()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_data.md),
+[`gtropic_example()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_example.md),
+[`gtropic_manifest_write()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_manifest_write.md)
 
 ## Examples
 
 ``` r
-# \donttest{
-res <- gtropic_data(WHO_ENTITY = "Philippines", date_range = c(2015, 2016))
-#> Discovering datasets in collection "gtropic".
-#> Downloading metadata/adm2.parquet.
-#> Downloading 02_wind/storm_metadata/2015.parquet.
-#> Downloading 02_wind/storm_metadata/2016.parquet.
-#> Retrieving 17 files (315.8 MB) ; .
-#> Downloading 02_wind/exposures/2015.parquet.
-#> Downloading 02_wind/exposures/2016.parquet.
-#> Downloading 02_wind/zero_pairs/2015.parquet.
-#> Downloading 02_wind/zero_pairs/2016.parquet.
-#> Downloading 04_precip/2015.parquet.
-#> Downloading 04_precip/2016.parquet.
-#> Warning: No non-missing precipitation values were returned for 1 selected ADM2 unit.
-#> ! "2640588B23864872837062"
-#> ℹ A known current source-data limitation can affect small or coastal ADM2 units
-#>   when no ERA5-Land grid cell is assigned.
-#> ℹ A future G-TROPIC dataset release is planned to fill these gaps using
-#>   finer-resolution ERA5 precipitation data.
-#> ℹ See `?gtropic_known_limitations`; complete identifiers are available from
-#>   `gtropic_warnings()`.
-#> Downloading 03_flood/2015.parquet.
-#> Downloading 03_flood/2016.parquet.
-#> Downloading 01_pop/2015.parquet.
-#> Downloading 01_pop/2016.parquet.
-#> Downloading 02_wind/storm_tracks/2015.parquet.
-#> Downloading 02_wind/storm_tracks/2016.parquet.
-#> Downloading metadata/codebook.json.
-#> Downloading metadata/adm2_geometry_simplified.parquet.
-manifest <- gtropic_manifest(res)
-filters <- gtropic_filters(res)
-diagnostics <- gtropic_warnings(res)
-# }
+x <- gtropic_example()
+gtropic_manifest(x)
+#> 
+#> ── gtropic version manifest ────────────────────────────────────────────────────
+#> • Server: "example.invalid"
+#> • Historical dataset: doi:10.0000/EXAMPLE (version 1.0)
+#> • Files recorded: 9
+#> • Total size: 43.9 KB
+#> • Retrieved: 2026-01-05 12:00:00 UTC
+#> • Package version: "0.1.0"
+#> 
+#> ℹ Pass this object as `manifest` to `gtropic_data()` to
+#> reproduce the same retrieval.
+gtropic_filters(x)
+#> 
+#> ── G-TROPIC resolved filters ───────────────────────────────────────────────────
+#> • adm2_ids (6 values): ["PLOT.1", "PLOT.2", "PLOT.3", "PLOT.4", "PLOT.5",
+#> "PLOT.6"]
+#> • storm_ids (3 values): ["PLOT_A", "PLOT_B", "PLOT_C"]
+#> • date_start (1 value): [2020-08-01]
+#> • date_end (1 value): [2020-08-31]
+#> • date_order (1 value): ["ymd"]
+#> • years_scanned (1 value): [2020]
+#> • wind_radius_km (1 value): [500]
+#> • precip_days_before (1 value): [2]
+#> • precip_days_after (1 value): [1]
+#> • precip_radius_km (1 value): [500]
+#> • flood_days_before (1 value): [2]
+#> • flood_days_after (1 value): [1]
+#> • flood_radius_km (1 value): [500]
+#> • flood_match (1 value): ["start"]
+#> • inconsistent_adm2_ids (0 values): <empty>
+gtropic_diagnostics(x)
+#> list()
+names(gtropic_availability(x))
+#> [1] "assessed_on"        "requested"          "coverage"          
+#> [4] "gtropic"            "ibtracs"            "era5_land"         
+#> [7] "groundsource_flood"
 ```

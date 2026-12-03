@@ -22,11 +22,18 @@ gtropic_cache_clear(confirm = TRUE)
 Invisibly, the number of cached files selected for removal. Returns `0`
 if the cache is empty or interactive confirmation is declined.
 
+## See also
+
+Other cache functions:
+[`gtropic_cache_dir()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_cache_dir.md),
+[`gtropic_cache_enable()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_cache_enable.md),
+[`gtropic_cache_list()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_cache_list.md),
+[`gtropic_cache_prune()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_cache_prune.md)
+
 ## Examples
 
 ``` r
-# \donttest{
+gtropic_cache_enable()
 gtropic_cache_clear(confirm = FALSE)
-#> ✔ Removed 1 cached file.
-# }
+#> ℹ Cache is already empty.
 ```

@@ -1,16 +1,18 @@
-# gtropic: Retrieve, Filter, and Plot G-TROPIC Global Tropical Cyclone Exposure Data (1980-Present)
+# gtropic: Access and Plot 'G-TROPIC' Tropical Cyclone Exposure Data
 
-A retrieval, filtering, and plotting client for the live (updated
-weekly) G-TROPIC collection of tropical cyclone exposure datasets
-published on Harvard Dataverse. Exposure datasets include wind,
-precipitation, and flooding data at second-level administrative unit
-(ADM2) resolution for every ADM2 and International Best Track Archive
-for Climate Stewardship (IBTrACS) recorded storm globally, from 1980 to
-the present. Provides a single cornerstone query function, discovery
-helpers for exploring the available vocabulary of administrative units
-and storms, version manifests for reproducible re-retrieval, and an
-on-disk cache enabled by default. The package performs no scientific
-recomputation, published exposure columns are authoritative.
+Retrieves, filters and maps tropical cyclone exposure data from the
+'G-TROPIC' collection on 'Harvard Dataverse'
+<https://dataverse.harvard.edu/dataverse/gtropic>, which is updated
+weekly ([doi:10.7910/DVN/EAVWC3](https://doi.org/10.7910/DVN/EAVWC3) ).
+For every second-level administrative unit (ADM2) and every storm in the
+International Best Track Archive for Climate Stewardship (IBTrACS) since
+1980, the collection provides wind and precipitation exposure; from 2000
+it also provides flood exposure based on places named in news reports of
+flooding. A single query function is complemented by helpers for
+exploring the available administrative units and storms, version
+manifests for reproducible retrieval, a managed on-disk cache, and
+static and interactive maps. Published exposure values are returned as
+they are; nothing is recomputed.
 
 ## See also
 
@@ -24,21 +26,24 @@ Useful links:
 
 ## Author
 
-**Maintainer**: Robbie M. Parks <robbie.parks@columbia.edu>
-([ORCID](https://orcid.org/0000-0002-7916-1717)) \[copyright holder\]
+**Maintainer**: Lawrence G. Chillrud <chili@u.northwestern.edu>
+([ORCID](https://orcid.org/0000-0003-0727-0161))
 
 Authors:
 
-- Robbie M. Parks <robbie.parks@columbia.edu>
-  ([ORCID](https://orcid.org/0000-0002-7916-1717)) \[copyright holder\]
+- Lawrence G. Chillrud <chili@u.northwestern.edu>
+  ([ORCID](https://orcid.org/0000-0003-0727-0161))
 
-- Lawrence G. Chillrud ([ORCID](https://orcid.org/0000-0003-0727-0161))
+- Lingke Jiang ([ORCID](https://orcid.org/0009-0009-4873-4648))
 
-- Lingke Jiang
+- Majd Abid ([ORCID](https://orcid.org/0009-0009-8065-7101))
 
-- Majd Abid
+- Anna Y. Palmer ([ORCID](https://orcid.org/0009-0003-9772-5664))
 
 - G. Brooke Anderson
+
+- Robbie M. Parks <robbie.parks@columbia.edu>
+  ([ORCID](https://orcid.org/0000-0002-7916-1717)) \[copyright holder\]
 
 Other contributors:
 

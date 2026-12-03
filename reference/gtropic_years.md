@@ -21,10 +21,11 @@ gtropic_years(version = ":latest")
 
 - version:
 
-  Dataset version or versions to inspect. The default, `":latest"`, uses
-  the most recent published versions. See
-  [`gtropic_data()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_data.md)
-  for supported version formats.
+  Dataset version specification. Use `":latest"` (the default), a single
+  version applied to both datasets, or a named character vector such as
+  `c(historical = "2.0", current = "3.0")`. A pinned version reads the
+  files of that version, and the manifest records their file ids and
+  checksums.
 
 ## Value
 
@@ -34,14 +35,18 @@ empty when no separate current-year dataset is available.
 
 ## See also
 
-[`gtropic_data()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_data.md)
+Other discovery functions:
+[`gtropic_adm2()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_adm2.md),
+[`gtropic_codebook()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_codebook.md),
+[`gtropic_excluded_storms()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_excluded_storms.md),
+[`gtropic_metrics()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_metrics.md),
+[`gtropic_storms()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_storms.md)
 
 ## Examples
 
 ``` r
-# \donttest{
+if (FALSE) { # interactive()
 coverage <- gtropic_years()
 range(coverage$all)
-#> [1] 1980 2026
-# }
+}
 ```

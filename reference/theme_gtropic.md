@@ -20,15 +20,24 @@ theme_gtropic(base_size = 12)
 
 A ggplot2 theme that can be added to a plot.
 
+## See also
+
+Other plotting functions:
+[`gtropic_basemap()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_basemap.md),
+[`gtropic_plot()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_plot.md),
+[`gtropic_saffir_simpson()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_saffir_simpson.md),
+[`gtropic_save()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_save.md),
+[`plot.gtropic_data()`](https://sparklabnyc.github.io/gtropic/reference/plot.gtropic_data.md),
+[`scale_fill_gtropic_c()`](https://sparklabnyc.github.io/gtropic/reference/scale_fill_gtropic_c.md)
+
 ## Examples
 
 ``` r
-# \donttest{
-theme_gtropic()
+theme_gtropic(base_size = 11)
 #> <theme>List of 144
 #>  $ line                            : <ggplot2::element_line>
 #>   ..@ colour       : chr "black"
-#>   ..@ linewidth    : num 0.545
+#>   ..@ linewidth    : num 0.5
 #>   ..@ linetype     : num 1
 #>   ..@ lineend      : chr "butt"
 #>   ..@ linejoin     : chr "round"
@@ -38,7 +47,7 @@ theme_gtropic()
 #>  $ rect                            : <ggplot2::element_rect>
 #>   ..@ fill         : chr "white"
 #>   ..@ colour       : chr "black"
-#>   ..@ linewidth    : num 0.545
+#>   ..@ linewidth    : num 0.5
 #>   ..@ linetype     : num 1
 #>   ..@ linejoin     : chr "round"
 #>   ..@ inherit.blank: logi TRUE
@@ -49,7 +58,7 @@ theme_gtropic()
 #>   ..@ fontweight   : num NA
 #>   ..@ fontwidth    : num NA
 #>   ..@ colour       : chr "black"
-#>   ..@ size         : num 12
+#>   ..@ size         : num 11
 #>   ..@ hjust        : num 0.5
 #>   ..@ vjust        : num 0.5
 #>   ..@ angle        : num 0
@@ -76,14 +85,14 @@ theme_gtropic()
 #>  $ point                           : <ggplot2::element_point>
 #>   ..@ colour       : chr "black"
 #>   ..@ shape        : num 19
-#>   ..@ size         : num 1.64
+#>   ..@ size         : num 1.5
 #>   ..@ fill         : chr "white"
-#>   ..@ stroke       : num 0.545
+#>   ..@ stroke       : num 0.5
 #>   ..@ inherit.blank: logi TRUE
 #>  $ polygon                         : <ggplot2::element_polygon>
 #>   ..@ fill         : chr "white"
 #>   ..@ colour       : chr "black"
-#>   ..@ linewidth    : num 0.545
+#>   ..@ linewidth    : num 0.5
 #>   ..@ linetype     : num 1
 #>   ..@ linejoin     : chr "round"
 #>   ..@ inherit.blank: logi TRUE
@@ -91,19 +100,19 @@ theme_gtropic()
 #>   ..@ ink        : chr "black"
 #>   ..@ paper      : chr "white"
 #>   ..@ accent     : chr "#3366FF"
-#>   ..@ linewidth  : num 0.545
-#>   ..@ borderwidth: num 0.545
+#>   ..@ linewidth  : num 0.5
+#>   ..@ borderwidth: num 0.5
 #>   ..@ linetype   : int 1
 #>   ..@ bordertype : int 1
 #>   ..@ family     : chr ""
-#>   ..@ fontsize   : num 4.22
-#>   ..@ pointsize  : num 1.64
+#>   ..@ fontsize   : num 3.87
+#>   ..@ pointsize  : num 1.5
 #>   ..@ pointshape : num 19
 #>   ..@ colour     : NULL
 #>   ..@ fill       : NULL
-#>  $ spacing                         : 'simpleUnit' num 6points
+#>  $ spacing                         : 'simpleUnit' num 5.5points
 #>   ..- attr(*, "unit")= int 8
-#>  $ margins                         : <ggplot2::margin> 'simpleUnit' num [1:4] 6points 6points 6points 6points
+#>  $ margins                         : <ggplot2::margin> 'simpleUnit' num [1:4] 5.5points 5.5points 5.5points 5.5points
 #>  .. - attr(*, "unit")= int 8
 #>  $ aspect.ratio                    : NULL
 #>  $ axis.title                      : NULL
@@ -119,7 +128,7 @@ theme_gtropic()
 #>   ..@ vjust        : num 1
 #>   ..@ angle        : NULL
 #>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 3points 0points 0points 0points
+#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 2.75points 0points 0points 0points
 #>  .. .. - attr(*, "unit")= int 8
 #>   ..@ debug        : NULL
 #>   ..@ inherit.blank: logi TRUE
@@ -135,7 +144,7 @@ theme_gtropic()
 #>   ..@ vjust        : num 0
 #>   ..@ angle        : NULL
 #>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 3points 0points
+#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 2.75points 0points
 #>  .. .. - attr(*, "unit")= int 8
 #>   ..@ debug        : NULL
 #>   ..@ inherit.blank: logi TRUE
@@ -152,7 +161,7 @@ theme_gtropic()
 #>   ..@ vjust        : num 1
 #>   ..@ angle        : num 90
 #>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 3points 0points 0points
+#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 2.75points 0points 0points
 #>  .. .. - attr(*, "unit")= int 8
 #>   ..@ debug        : NULL
 #>   ..@ inherit.blank: logi TRUE
@@ -169,7 +178,7 @@ theme_gtropic()
 #>   ..@ vjust        : num 1
 #>   ..@ angle        : num -90
 #>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 0points 3points
+#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 0points 2.75points
 #>  .. .. - attr(*, "unit")= int 8
 #>   ..@ debug        : NULL
 #>   ..@ inherit.blank: logi TRUE
@@ -200,7 +209,7 @@ theme_gtropic()
 #>   ..@ vjust        : num 1
 #>   ..@ angle        : NULL
 #>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 2.4points 0points 0points 0points
+#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 2.2points 0points 0points 0points
 #>  .. .. - attr(*, "unit")= int 8
 #>   ..@ debug        : NULL
 #>   ..@ inherit.blank: logi TRUE
@@ -216,7 +225,7 @@ theme_gtropic()
 #>   ..@ vjust        : NULL
 #>   ..@ angle        : NULL
 #>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 5.4points 0points
+#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 4.95points 0points
 #>  .. .. - attr(*, "unit")= int 8
 #>   ..@ debug        : NULL
 #>   ..@ inherit.blank: logi TRUE
@@ -232,7 +241,7 @@ theme_gtropic()
 #>   ..@ vjust        : NULL
 #>   ..@ angle        : NULL
 #>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 5.4points 0points 0points 0points
+#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 4.95points 0points 0points 0points
 #>  .. .. - attr(*, "unit")= int 8
 #>   ..@ debug        : NULL
 #>   ..@ inherit.blank: logi TRUE
@@ -248,7 +257,7 @@ theme_gtropic()
 #>   ..@ vjust        : NULL
 #>   ..@ angle        : NULL
 #>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 2.4points 0points 0points
+#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 2.2points 0points 0points
 #>  .. .. - attr(*, "unit")= int 8
 #>   ..@ debug        : NULL
 #>   ..@ inherit.blank: logi TRUE
@@ -264,7 +273,7 @@ theme_gtropic()
 #>   ..@ vjust        : NULL
 #>   ..@ angle        : NULL
 #>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 5.4points 0points 0points
+#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 4.95points 0points 0points
 #>  .. .. - attr(*, "unit")= int 8
 #>   ..@ debug        : NULL
 #>   ..@ inherit.blank: logi TRUE
@@ -280,7 +289,7 @@ theme_gtropic()
 #>   ..@ vjust        : NULL
 #>   ..@ angle        : NULL
 #>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 0points 5.4points
+#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 0points 0points 4.95points
 #>  .. .. - attr(*, "unit")= int 8
 #>   ..@ debug        : NULL
 #>   ..@ inherit.blank: logi TRUE
@@ -297,7 +306,7 @@ theme_gtropic()
 #>   ..@ vjust        : NULL
 #>   ..@ angle        : NULL
 #>   ..@ lineheight   : NULL
-#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 2.4points 0points 2.4points
+#>   ..@ margin       : <ggplot2::margin> 'simpleUnit' num [1:4] 0points 2.2points 0points 2.2points
 #>  .. .. - attr(*, "unit")= int 8
 #>   ..@ debug        : NULL
 #>   ..@ inherit.blank: logi TRUE
@@ -407,5 +416,4 @@ theme_gtropic()
 #>  - attr(*, "class")= chr "gg"
 #>  @ complete: logi TRUE
 #>  @ validate: logi TRUE
-# }
 ```

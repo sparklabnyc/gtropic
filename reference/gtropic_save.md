@@ -94,18 +94,21 @@ Defaults are converted to the requested units.
 
 ## See also
 
-[`gtropic_plot()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_plot.md),
 [`ggplot2::ggsave()`](https://ggplot2.tidyverse.org/reference/ggsave.html)
+
+Other plotting functions:
+[`gtropic_basemap()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_basemap.md),
+[`gtropic_plot()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_plot.md),
+[`gtropic_saffir_simpson()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_saffir_simpson.md),
+[`plot.gtropic_data()`](https://sparklabnyc.github.io/gtropic/reference/plot.gtropic_data.md),
+[`scale_fill_gtropic_c()`](https://sparklabnyc.github.io/gtropic/reference/scale_fill_gtropic_c.md),
+[`theme_gtropic()`](https://sparklabnyc.github.io/gtropic/reference/theme_gtropic.md)
 
 ## Examples
 
 ``` r
-# \donttest{
-if (requireNamespace("ggplot2", quietly = TRUE)) {
-  p <- ggplot2::ggplot(mtcars, ggplot2::aes(wt, mpg)) +
-    ggplot2::geom_point()
-  output <- gtropic_save(p, tempfile(fileext = ".pdf"), width = 7, height = 5)
-  unlink(output)
-}
-# }
+p <- ggplot2::ggplot(mtcars, ggplot2::aes(wt, mpg)) +
+  ggplot2::geom_point()
+output <- gtropic_save(p, tempfile(fileext = ".pdf"), width = 7, height = 5)
+unlink(output)
 ```

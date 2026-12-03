@@ -56,10 +56,19 @@ scale_fill_gtropic_d(
 
 A continuous or discrete ggplot2 fill scale.
 
+## See also
+
+Other plotting functions:
+[`gtropic_basemap()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_basemap.md),
+[`gtropic_plot()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_plot.md),
+[`gtropic_saffir_simpson()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_saffir_simpson.md),
+[`gtropic_save()`](https://sparklabnyc.github.io/gtropic/reference/gtropic_save.md),
+[`plot.gtropic_data()`](https://sparklabnyc.github.io/gtropic/reference/plot.gtropic_data.md),
+[`theme_gtropic()`](https://sparklabnyc.github.io/gtropic/reference/theme_gtropic.md)
+
 ## Examples
 
 ``` r
-# \donttest{
 scale_fill_gtropic_c(metric = "VMAX_SUST_MS")
 #> <ScaleContinuous>
 #>  Range:  
@@ -107,5 +116,4 @@ scale_fill_gtropic_d(name = "Exposed")
 #>     transform: function
 #>     transform_df: function
 #>     super:  <ggproto object: Class ScaleDiscrete, Scale, gg>
-# }
 ```
