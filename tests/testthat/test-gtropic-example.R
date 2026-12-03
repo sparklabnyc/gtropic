@@ -14,3 +14,10 @@ test_that("the example object is a complete gtropic_data result", {
   expect_true(all(c("wind", "links") %in% names(x)))
   expect_s3_class(gtropic_manifest(x), "gtropic_manifest")
 })
+
+test_that("the example reports the installed package version", {
+  x <- gtropic_example()
+  version <- as.character(utils::packageVersion("gtropic"))
+  expect_identical(attr(x, "gtropic_version"), version)
+  expect_identical(gtropic_manifest(x)$gtropic_version, version)
+})

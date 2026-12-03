@@ -38,6 +38,14 @@ gtropic_example <- function() {
   } else {
     x$geometry <- NULL
   }
-  attr(x, "gtropic_version") <- as.character(utils::packageVersion("gtropic"))
+  # Stamp the installed version on the result and on its manifest, so the
+  # example never reports the version that happened to build the file.
+  version <- as.character(utils::packageVersion("gtropic"))
+  attr(x, "gtropic_version") <- version
+  manifest <- attr(x, "manifest")
+  if (is.list(manifest)) {
+    manifest$gtropic_version <- version
+    attr(x, "manifest") <- manifest
+  }
   x
 }
