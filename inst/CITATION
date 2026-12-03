@@ -14,8 +14,9 @@ bibentry(
   title = paste0("gtropic: ", gsub("'", "", gsub("\\s+", " ", meta$Title))),
   author = c(
     person("Lawrence G.", "Chillrud", comment = c(ORCID = "0000-0003-0727-0161")),
-    person("Lingke", "Jiang"),
+    person("Lingke", "Jiang", comment = c(ORCID = "0009-0009-4873-4648")),
     person("Majd", "Abid", comment = c(ORCID = "0009-0009-8065-7101")),
+    person("Anna Y.", "Palmer", comment = c(ORCID = "0009-0003-9772-5664")),
     person("G. Brooke", "Anderson"),
     person("Robbie M.", "Parks", comment = c(ORCID = "0000-0002-7916-1717"))
   ),

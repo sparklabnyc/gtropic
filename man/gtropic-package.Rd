@@ -25,8 +25,9 @@ Useful links:
 Authors:
 \itemize{
   \item Lawrence G. Chillrud \email{chili@u.northwestern.edu} (\href{https://orcid.org/0000-0003-0727-0161}{ORCID})
-  \item Lingke Jiang
+  \item Lingke Jiang (\href{https://orcid.org/0009-0009-4873-4648}{ORCID})
   \item Majd Abid (\href{https://orcid.org/0009-0009-8065-7101}{ORCID})
+  \item Anna Y. Palmer (\href{https://orcid.org/0009-0003-9772-5664}{ORCID})
   \item G. Brooke Anderson
   \item Robbie M. Parks \email{robbie.parks@columbia.edu} (\href{https://orcid.org/0000-0002-7916-1717}{ORCID}) [copyright holder]
 }

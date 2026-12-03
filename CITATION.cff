@@ -26,9 +26,13 @@ authors:
   orcid: https://orcid.org/0000-0003-0727-0161
 - family-names: Jiang
   given-names: Lingke
+  orcid: https://orcid.org/0009-0009-4873-4648
 - family-names: Abid
   given-names: Majd
   orcid: https://orcid.org/0009-0009-8065-7101
+- family-names: Palmer
+  given-names: Anna Y.
+  orcid: https://orcid.org/0009-0003-9772-5664
 - family-names: Anderson
   given-names: G. Brooke
 - family-names: Parks
@@ -45,9 +49,13 @@ preferred-citation:
     email: chili@u.northwestern.edu
   - family-names: Jiang
     given-names: Lingke
+    orcid: https://orcid.org/0009-0009-4873-4648
   - family-names: Abid
     given-names: Majd
     orcid: https://orcid.org/0009-0009-8065-7101
+  - family-names: Palmer
+    given-names: Anna Y.
+    orcid: https://orcid.org/0009-0003-9772-5664
   - family-names: Anderson
     given-names: G. Brooke
   - family-names: Parks
