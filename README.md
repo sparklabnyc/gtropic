@@ -6,101 +6,82 @@
 
 <!-- badges: start -->
 
-[![License: GPL
-v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![R-CMD-check](https://github.com/sparklabnyc/gtropic/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/sparklabnyc/gtropic/actions/workflows/R-CMD-check.yaml)
+[![Codecov test
+coverage](https://codecov.io/gh/sparklabnyc/gtropic/graph/badge.svg)](https://app.codecov.io/gh/sparklabnyc/gtropic)
+[![pkgdown](https://github.com/sparklabnyc/gtropic/actions/workflows/pkgdown.yaml/badge.svg)](https://sparklabnyc.github.io/gtropic/)
+[![Lifecycle:
+experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![Project Status:
+Active](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
+[![r-universe](https://sparklabnyc.r-universe.dev/badges/gtropic)](https://sparklabnyc.r-universe.dev/gtropic)
+[![OpenSSF
+Scorecard](https://api.scorecard.dev/projects/github.com/sparklabnyc/gtropic/badge)](https://scorecard.dev/viewer/?uri=github.com/sparklabnyc/gtropic)
+[![License: GPL (\>=
+3)](https://img.shields.io/badge/license-GPL%20(%3E%3D%203)-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
+[![Data
+DOI](https://img.shields.io/badge/data%20DOI-10.7910%2FDVN%2FEAVWC3-blue.svg)](https://doi.org/10.7910/DVN/EAVWC3)
 <!-- badges: end -->
 
-## Overview
+The `gtropic` R package retrieves, filters and maps tropical cyclone
+exposure data from the
+[G-TROPIC](https://dataverse.harvard.edu/dataverse/gtropic) data
+collection: a live, multi-exposure dataset, resolved at ADM2-level,
+spanning global tropical storms from 1980 onward, published on Harvard
+Dataverse, and updated weekly with version control to incorporate the
+latest available data.
 
-The R package `gtropic` provides a retrieval, filtering, and plotting
-client for the live G-TROPIC collection of tropical cyclone exposure
-datasets, published and updated weekly on Harvard Dataverse. Exposure
-datasets include wind, precipitation, and flooding data at second-level
-administrative unit (ADM2) resolution for every ADM2 and International
-Best Track Archive for Climate Stewardship (IBTrACS) recorded storm
-globally, from 1980 to the present. Key features include:
+With `gtropic` you can quickly and easily work with the latest,
+ADM2-resolution storm exposure data directly in R. Exposures and
+metadata include:
 
-- A cornerstone query function: `gtropic_data()`
-- Discovery helpers for exploring the available vocabulary of
-  administrative units and storms
-- Version manifests for reproducible re-retrieval
-- An on-disk cache enabled by default, with per-call bypass controls
-- Publication-ready static and interactive plots
-
-`STORM_ID` is G-TROPIC’s unique, preferred storm key for queries, joins,
-grouping, and reproducible work. `STORM_NAME` is a convenient lookup and
-display label in `Name-YYYY` form; a complete value can still match
-multiple storms, including across basins, and `YYYY` is the published
-`SEASON` year rather than necessarily the genesis calendar year. Use
-`gtropic_storms(STORM_NAME = ...)` to inspect matches and find the
-intended `STORM_ID`, then use that ID in `gtropic_data()` and downstream
-analysis.
-
-Explicit year and date filters select `STORM_GENESIS_DATE_UTC`.
-G-TROPIC’s annual storm metadata, wind, zero-pair, and track files—and
-the package’s temporal storm discovery and query organization—use that
-genesis calendar year.
+- 🌪️ modeled wind and wind-radii metrics derived from IBTrACS storm
+  tracks;
+- 🌧️ precipitation data collated from ERA5-Land;
+- 🌊 flood data obtained via Groundsource;
+- 🏘️ population data from GHSL; and
+- 🌍 second-level administrative unit (ADM2) polygons from geoBoundaries
 
 ## Installation
 
-The development version of `gtropic` can be installed from GitHub with:
+Install the development version from R-universe, which provides binary
+packages:
+
+``` r
+install.packages(
+  "gtropic",
+  repos = c("https://sparklabnyc.r-universe.dev", "https://cloud.r-project.org")
+)
+```
+
+or from GitHub:
 
 ``` r
 # install.packages("pak")
 pak::pak("sparklabnyc/gtropic")
 ```
 
-`gtropic` can then be loaded and attached in your current R session as
-usual with:
+## Example usage
+
+Let’s retrieve exposure data associated with Hurricane Katrina (2005)
+and map it using the package defaults:
 
 ``` r
 library(gtropic)
+
+katrina <- gtropic_data(STORM_NAME = "Katrina-2005")
 ```
 
-## Usage
-
 ``` r
-library(gtropic)
-
-# Quickly find Hurricane Katrina by its convenience label
-katrina_matches <- gtropic_storms(STORM_NAME = "Katrina-2005")
-katrina_matches
-#> # A tibble: 1 × 4
-#>   STORM_ID      STORM_NAME   USA_ATCF_ID STORM_GENESIS_DATE_UTC
-#>   <chr>         <chr>        <chr>       <date>                
-#> 1 2005236N23285 Katrina-2005 AL122005    2005-08-23
-
-# This example has one match; if several appear, choose the intended row
-katrina_id <- katrina_matches$STORM_ID[[1]]
-katrina <- gtropic_data(
-  STORM_ID = katrina_id,
-  date_range = c(2005, 2005)
-)
-#> Discovering datasets in collection "gtropic".
-#> Downloading 'metadata/adm2.parquet'.
-#> Downloading '02_wind/storm_metadata/2005.parquet'.
-#> Retrieving 10 files (165.5 MB) ; .
-#> Downloading '02_wind/exposures/2005.parquet'.
-#> Downloading '02_wind/zero_pairs/2005.parquet'.
-#> Downloading '04_precip/2005.parquet'.
-#> Downloading '03_flood/2005.parquet'.
-#> Downloading '01_pop/2005.parquet'.
-#> Downloading '02_wind/storm_tracks/2005.parquet'.
-#> Downloading 'metadata/codebook.json'.
-#> Downloading 'metadata/adm2_geometry_simplified.parquet'.
-summary(katrina)
+katrina
 #> 
-#> ── G-TROPIC data summary ───────────────────────────────────────────────────────
+#> ── G-TROPIC data ───────────────────────────────────────────────────────────────
+#> • Historical dataset: doi:10.7910/DVN/EAVWC3 (version 1.0)
+#> • Genesis dates: all available
+#> • Storms: 1
+#> • ADM2 units: 1477
 #> 
-#> ── Sources ──
-#> 
-#> • Server: "dataverse.harvard.edu"
-#> • Historical dataset: doi:10.7910/DVN/EAVWC3 v1.0
-#> • Files retrieved: 10 (165.5 MB)
-#> • Retrieved at: 2026-11-20 00:45:34 UTC
-#> 
-#> ── Tables ──
-#> 
+#> ── Tables
 #> • wind: 1477 rows x 12 columns
 #> • precip: 5908 rows x 3 columns
 #> • flood: 237 rows x 7 columns
@@ -113,146 +94,90 @@ summary(katrina)
 #> • codebook: 7 entries (list)
 #> • links: 1477 rows x 12 columns
 #> 
-#> ── Resolved filters ──
-#> 
-#> • ADM2 units: 1477
-#> • Storms: 1
-#> • Genesis window: 2005-01-01 to 2005-12-31
-#> • Wind radius: 500 km
-#> • Precipitation window: -2/ +1 days within 500 km
-#> • Flood window: -2/+1 days within 500 km (match: "start")
-#> 
-#> ── Warnings ──
-#> 
-#> • precip_all_missing_adm2_ids: 86173395B10183828018242,
-#> 86173395B33619167853359, 86173395B49833060083827, 86173395B5227574641069,
-#> 86173395B64443584385378, and ... and 10 more
+#> ℹ Use `summary()` for detail; 2 warning(s) recorded, see gtropic_diagnostics().
 ```
-
-The `gtropic_data()` function returns a named list of tables that by
-default includes:
-
-- **`wind`** – one row per administrative unit per storm, for pairs
-  where wind exposure was non-zero. This is the core exposure table.
-- **`precip`** – one row per administrative unit per local calendar
-  date, for dates falling near a storm’s passage for that ADM2.
-- **`flood`** – one row per observed flood event.
-- **`pop`** – population and population-weighted centroid data, per ADM2
-  per year.
-- **`adm2`** – the lookup table of administrative units.
-- **`codebook`** – the dataset’s own documentation, as a nested list.
-- **`zero_pairs`** – administrative unit-storm pairs with no measurable
-  wind.
-- **`tracks`** – raw storm-track observations.
-- **`geometry`** – administrative boundaries, as an `sf` object.
-- **`storm_metadata`** – storm names, identifiers, and genesis dates.
-- **`links`** – see below.
-
-> **Current precipitation limitation:** Some small or coastal ADM2 units
-> may have no non-missing precipitation values because no ERA5-Land grid
-> cell was assigned. Retrievals and automatic map captions identify
-> affected units; see `?gtropic_known_limitations` for details and the
-> planned dataset correction.
-
-Pass a shorter `tables` vector when you do not need every table and want
-to reduce transfer and storage requirements. The default includes
-`geometry`, so it requires the suggested `sf` and `sfarrow` packages.
-
-By default, `wind_radius_km = 500` retains returned `wind` records and
-`links` whose published `STORM_DIST_KM` is at or below 500 km,
-inclusively. Set it to `Inf` or `NULL` for no wind-distance bound. The
-precipitation and flood radii remain independent, but their windows are
-evaluated only for links retained by the wind-radius filter.
-
-Every result also carries a **manifest** providing a record of which
-published files went into the result, including their paths, dataset
-versions, sizes and checksums. Saving it lets you reproduce the same
-retrieval months later, even if the dataset has since been revised.
-
-``` r
-saveRDS(gtropic_manifest(katrina), "katrina-manifest.rds")
-```
-
-## Plotting
 
 ``` r
 gtropic_plot(katrina)
 ```
 
-<img src="man/figures/README-unnamed-chunk-6-1.png" alt="" width="100%" />
+<img src="man/figures/README-katrina-map-1.png" alt="Three map panels of the eastern United States, Cuba and the Bahamas showing, for each administrative unit near Hurricane Katrina (2005)'s track, maximum sustained wind, cumulative precipitation and whether a flood was reported, with the track drawn on each panel and coloured by Saffir-Simpson category." width="100%" />
+
+Every result carries a manifest of the exact files it used. Saved as
+JSON, it replays the same retrieval later, even after the dataset has
+been revised:
 
 ``` r
-# Find and retrieve Hurricane Helene (2024) by its unique storm identifier
-helene_matches <- gtropic_storms(STORM_NAME = "Helene-2024")
-helene_matches
-#> # A tibble: 1 × 4
-#>   STORM_ID      STORM_NAME  USA_ATCF_ID STORM_GENESIS_DATE_UTC
-#>   <chr>         <chr>       <chr>       <date>                
-#> 1 2024268N17278 Helene-2024 AL092024    2024-09-23
-# This example has one match; if several appear, choose the intended row
-helene_id <- helene_matches$STORM_ID[[1]]
-helene <- gtropic_data(
-  STORM_ID = helene_id,
-  date_range = c(2024, 2024)
-)
-#> Discovering datasets in collection "gtropic".
-#> Downloading 'metadata/adm2.parquet'.
-#> Downloading '02_wind/storm_metadata/2024.parquet'.
-#> Retrieving 10 files (175.3 MB) ; .
-#> Downloading '02_wind/exposures/2024.parquet'.
-#> Downloading '02_wind/zero_pairs/2024.parquet'.
-#> Downloading '04_precip/2024.parquet'.
-#> Downloading '03_flood/2024.parquet'.
-#> Downloading '01_pop/2024.parquet'.
-#> Downloading '02_wind/storm_tracks/2024.parquet'.
-#> Downloading 'metadata/codebook.json'.
-#> Downloading 'metadata/adm2_geometry_simplified.parquet'.
-
-# Plot Helene's exposure data
-gtropic_plot(helene)
+path <- tempfile(fileext = ".json")
+gtropic_manifest_write(katrina, path)
+gtropic_data(manifest = gtropic_manifest_read(path))
 ```
 
-<img src="man/figures/README-unnamed-chunk-7-1.png" alt="" width="100%" />
+## Main functions
 
-See `vignette("plotting")` for vectorized multi-metric maps,
-Saffir-Simpson track keys, gridlines, interactive maps, thresholds, and
-more.
+| Function | Purpose |
+|----|----|
+| `gtropic_storms()`, `gtropic_adm2()` | Look up storms and administrative units |
+| `gtropic_data()` | Retrieve exposure tables for chosen storms, places and dates |
+| `gtropic_plot()` | Draw static or interactive maps of a result |
+| `gtropic_manifest_write()`, `gtropic_manifest_read()` | Save a retrieval and replay it |
+| `gtropic_cache_list()`, `gtropic_cache_prune()` | Inspect and tidy the download cache |
 
 ## Getting help
 
-Extensive documentation is available on our pkgdown website as well as
-offline within R. You can see the `gtropic` reference manual in R with:
+Package documentation is available offline within R, as well as on [our
+pkgdown
+website](https://sparklabnyc.github.io/gtropic/reference/index.html).
 
-``` r
-help("gtropic")
-```
+Check out the `gtropic` package vignettes:
 
-A number of vignettes are available and can be browsed in R using:
+- [Getting
+  started](https://sparklabnyc.github.io/gtropic/articles/getting-started.html):
+  covers a first query with `gtropic_data()` and the data returned.
+- [Filtering](https://sparklabnyc.github.io/gtropic/articles/filtering.html):
+  details how place, date and storm filters combine in `gtropic_data()`.
+- [Linkage](https://sparklabnyc.github.io/gtropic/articles/linkage.html):
+  illustrates design choices analysts must make when linking
+  precipitation and flood data to storms, and how to avoid double
+  counting.
+- [Plotting](https://sparklabnyc.github.io/gtropic/articles/plotting.html):
+  demonstrates how to use `gtropic_plot()` to construct static and
+  interactive maps.
+- [Versions and
+  caching](https://sparklabnyc.github.io/gtropic/articles/versions-and-caching.html):
+  walks through reproducible data retrieval and how to manage the
+  download cache.
 
-``` r
-browseVignettes("gtropic")
-```
+To report a bug or suggest a new feature, please [open an
+issue](https://github.com/sparklabnyc/gtropic/issues).
 
-We recommend reading the vignettes in the following order:
+To ask questions about the `gtropic` package, the G-TROPIC dataset, or
+how you can use gtropic tools in your research, or if you’d like to
+share ideas and research you’re working on as it pertains to `gtropic`,
+[participate in our Discussions
+page](https://github.com/sparklabnyc/gtropic/discussions)!
 
-- `vignette("getting-started")` introduces the cornerstone
-  `gtropic_data()` function, running your first query, and how to
-  navigate the resulting data.
-- `vignette("filtering")` covers how all the spatio-temporal/storm
-  filters in `gtropic_data()` combine, with a worked example.
-- `vignette("linkage")` documents how to link precipitation/flood data
-  to storm data and using the `links` table to perform joins without
-  double-counting exposure rows.
-- `vignette("plotting")` covers static and interactive maps, vectorized
-  options, and publication-ready output.
-- `vignette("versions-and-caching")` walks through reproducibility and
-  download management best practices in `gtropic`.
+## Data provenance
+
+The backend G-TROPIC data pipeline that maintains the G-TROPIC data
+collection on Harvard Dataverse is open source and available at
+[github.com/sparklabnyc/gtropic_backend](https://github.com/sparklabnyc/gtropic_backend).
+
+The backend relies on the following raw data sources:
+
+- 🌪️ IBTrACS storm track data
+- 🌧️ ERA5-Land precipitation data
+- 🌊 Groundsource flood polygons
+- 🏘️ GHSL population rasters
+- 🌍 geoBoundaries ADM2 polygons
+
+Our [data
+sources](https://sparklabnyc.github.io/gtropic/articles/data-sources.html)
+article describes these sources in more detail, their update schedules,
+and the helper functions within `gtropic` that list available years,
+ADM2s and storms.
 
 ## Citation
 
-Please cite both the package and the underlying datasets. The dataset
-DOIs and versions used by any given result are recorded in its manifest:
-
-``` r
-gtropic_manifest(katrina)
-```
+Please cite both the package and the G-TROPIC datasets. The dataset DOIs
+and versions behind a result are listed by `gtropic_manifest()`.

@@ -1,0 +1,13 @@
+## Where to go next
+
+- `vignette("getting-started")`: covers a first query with `gtropic_data()` and the data returned.
+- `vignette("filtering")`: details how place, date and storm filters combine in `gtropic_data()`.
+- `vignette("linkage")`: illustrates design choices analysts must make when linking precipitation
+  and flood data to storms, and how to avoid double counting.
+- `vignette("plotting")`: demonstrates how to use `gtropic_plot()` to construct static and
+  interactive maps.
+- `vignette("versions-and-caching")`: walks through reproducible data retrieval, dataset versioning,
+  and how to manage the download cache.
+- [Data sources](https://sparklabnyc.github.io/gtropic/articles/data-sources.html)
+  and the [plot gallery](https://sparklabnyc.github.io/gtropic/articles/plot-gallery.html)
+  on the package website.
