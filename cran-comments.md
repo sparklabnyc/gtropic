@@ -30,7 +30,7 @@ This is a new submission.
   R-release, R-oldrel-1 and R 4.2 (the declared minimum); macOS and Windows
   with R-release; and Ubuntu R-release with only the hard dependencies
   installed (`_R_CHECK_DEPENDS_ONLY_=true`).
-* win-builder: R-devel, R-release and R-oldrelease.
+* win-builder: R-devel, R-release and R-oldrel.
 * R-hub (R-devel): Linux and Windows, and the `nold` (no long double)
   container.
 
