@@ -16,7 +16,7 @@ draws it. `vignette("plotting", package = "gtropic")` explains the arguments.
 ``` r
 katrina_id <- gtropic_storms(STORM_NAME = "Katrina-2005")$STORM_ID
 katrina <- gtropic_data(STORM_ID = katrina_id, date_range = 2005)
-#> Warning in fetch_hazards(args, ctx, scope, date_spec): No non-missing precipitation values were returned for 15 selected ADM2 units.
+#> Warning in gtropic_data(STORM_ID = katrina_id, date_range = 2005): No non-missing precipitation values were returned for 15 selected ADM2 units.
 #> ! "86173395B10183828018242", "86173395B33619167853359",
 #>   "86173395B49833060083827", "86173395B5227574641069",
 #>   "86173395B64443584385378", "86173395B69111748421310",
@@ -29,7 +29,7 @@ katrina <- gtropic_data(STORM_ID = katrina_id, date_range = 2005)
 #> ℹ See `?gtropic_known_limitations`; complete identifiers are available from
 #>   `gtropic_diagnostics()`.
 india_19 <- gtropic_data(WHO_ENTITY = "India", date_range = 2019)
-#> Warning in fetch_hazards(args, ctx, scope, date_spec): No non-missing precipitation values were returned for 2 selected ADM2 units.
+#> Warning in gtropic_data(WHO_ENTITY = "India", date_range = 2019): No non-missing precipitation values were returned for 2 selected ADM2 units.
 #> ! "76128533B41477629049356" and "76128533B56857410767766"
 #> ℹ A known current source-data limitation can affect small or coastal ADM2 units
 #>   when no ERA5-Land grid cell is assigned.

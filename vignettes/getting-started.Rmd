@@ -44,7 +44,7 @@ and came near the United States:
 ``` r
 usa_25 <- gtropic_data(WHO_ENTITY = "United States", date_range = 2025)
 #> Retrieving 0 files (0.0 B); 10 already cached.
-#> Warning in fetch_hazards(args, ctx, scope, date_spec): No non-missing precipitation values were returned for 7 selected ADM2 units.
+#> Warning in gtropic_data(WHO_ENTITY = "United States", date_range = 2025): No non-missing precipitation values were returned for 7 selected ADM2 units.
 #> ! "52423323B10065184809144", "52423323B18524543454126",
 #>   "52423323B37020317002794", "52423323B47905601981877",
 #>   "52423323B81395860012193", "52423323B84565222808084", and
@@ -55,7 +55,7 @@ usa_25 <- gtropic_data(WHO_ENTITY = "United States", date_range = 2025)
 #>   finer-resolution ERA5 precipitation data.
 #> ℹ See `?gtropic_known_limitations`; complete identifiers are available from
 #>   `gtropic_diagnostics()`.
-#> Warning in fetch_hazards(args, ctx, scope, date_spec): The raw flood data from Groundsource consists of polygons of places named in
+#> Warning in gtropic_data(WHO_ENTITY = "United States", date_range = 2025): The raw flood data from Groundsource consists of polygons of places named in
 #> news reports about flooding, rather than detailed flood maps.
 #> ! As noted by Groundsource, flood data is both spatially and temporally biased,
 #>   such that flood events in regions and time periods with more accurate
@@ -104,7 +104,7 @@ summary(usa_25)
 #> • Server: "dataverse.harvard.edu"
 #> • Historical dataset: doi:10.7910/DVN/EAVWC3 v1.0
 #> • Files retrieved: 10 (189.1 MB)
-#> • Retrieved at: 2026-12-02 21:11:16 UTC
+#> • Retrieved at: 2026-12-02 23:36:54 UTC
 #>
 #> ── Tables ──
 #>
@@ -273,8 +273,8 @@ gtropic_manifest(usa_25)
 #> • Historical dataset: doi:10.7910/DVN/EAVWC3 (version 1.0)
 #> • Files recorded: 10
 #> • Total size: 189.1 MB
-#> • Retrieved: 2026-12-02 21:11:16 UTC
-#> • Package version: "0.0.0.9002"
+#> • Retrieved: 2026-12-02 23:36:54 UTC
+#> • Package version: "0.1.0"
 #>
 #> ℹ Pass this object as `manifest` to `gtropic_data()` to
 #> reproduce the same retrieval.

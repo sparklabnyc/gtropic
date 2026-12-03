@@ -40,7 +40,7 @@ When two filters exclude each other, the error names them:
 
 ``` r
 gtropic_data(WHO_ENTITY = "Mexico", ADM2_GROUP = "USA")
-#> Error in `resolve_scope()`:
+#> Error in `gtropic_data()`:
 #> ! No ADM2 units satisfy all of the geographic filters supplied.
 #> ✖ Filters in play: `ADM2_GROUP` and `WHO_ENTITY`.
 #> ℹ Values are combined with OR within an argument and AND across arguments, so
@@ -69,7 +69,7 @@ and the error suggests near matches. For instance:
 
 ``` r
 gtropic_data(WHO_ENTITY = c("Untied States", "Mexcio"), date_range = 2005)
-#> Error in `resolve_scope()`:
+#> Error in `gtropic_data()`:
 #> ! 2 values in `WHO_ENTITY` did not match any ADM2 unit.
 #> ✖ "Untied States" - did you mean "United States"?
 #> ✖ "Mexcio" - did you mean "Mexico"?
@@ -210,7 +210,7 @@ a warning names the choice:
 
 ``` r
 gtropic_storms(date_range = c("01/04/2001", "05/06/2001"))
-#> Warning: Dates "01/04/2001" and "05/06/2001" are ambiguous.
+#> Warning in gtropic_storms(date_range = c("01/04/2001", "05/06/2001")): Dates "01/04/2001" and "05/06/2001" are ambiguous.
 #> ℹ Interpreting as "mdy", so "01/04/2001" means "2001-01-04".
 #> ℹ Rejected alternative: "dmy".
 #> ℹ Set `date_format` to be explicit, e.g. `date_format = "dmy"`.

@@ -35,7 +35,7 @@ storm.
 ``` r
 jam_05 <- gtropic_data(WHO_ENTITY = "Jamaica", date_range = 2005)
 #> Retrieving 0 files (0.0 B); 10 already cached.
-#> Warning in fetch_hazards(args, ctx, scope, date_spec): No non-missing precipitation values were returned for 146 selected ADM2 units.
+#> Warning in gtropic_data(WHO_ENTITY = "Jamaica", date_range = 2005): No non-missing precipitation values were returned for 146 selected ADM2 units.
 #> ! "35162164B10440863111199", "35162164B11758798186333",
 #>   "35162164B13235352626667", "35162164B13736079230506",
 #>   "35162164B14656063603224", "35162164B14734200252425",
@@ -178,7 +178,7 @@ india_19 <- gtropic_data(
   precip_days_after = 7
 )
 #> Retrieving 0 files (0.0 B); 10 already cached.
-#> Warning in fetch_hazards(args, ctx, scope, date_spec): No non-missing precipitation values were returned for 2 selected ADM2 units.
+#> Warning in gtropic_data(WHO_ENTITY = "India", date_range = 2019, precip_days_before = 7, : No non-missing precipitation values were returned for 2 selected ADM2 units.
 #> ! "76128533B41477629049356" and "76128533B56857410767766"
 #> ℹ A known current source-data limitation can affect small or coastal ADM2 units
 #>   when no ERA5-Land grid cell is assigned.

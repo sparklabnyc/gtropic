@@ -1,4 +1,4 @@
-# gtropic 0.0.0.9002
+# gtropic 0.1.0
 
 * Initial CRAN submission.
 
