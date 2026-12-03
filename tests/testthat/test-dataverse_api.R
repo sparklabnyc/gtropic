@@ -186,6 +186,9 @@ test_that("replaying a manifest from another host does not send the token", {
   })
   m <- gtropic_manifest(gtropic_example())
   m$server <- "evil.example"
+  # Without sf, a replay that includes "geometry" stops before any request,
+  # and this test needs requests to inspect.
+  m$resolved_query$tables <- setdiff(m$resolved_query$tables, "geometry")
 
   expect_error(suppressWarnings(
     gtropic_data(manifest = m, cache = FALSE, quiet = TRUE)
