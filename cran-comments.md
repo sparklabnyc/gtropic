@@ -10,6 +10,14 @@ This is a new submission.
   Maintainer: 'Lawrence G. Chillrud <chili@u.northwestern.edu>'
   New submission
 
+  The same NOTE may list two URLs that work in a browser:
+
+  * <https://dataverse.harvard.edu/dataverse/gtropic> (status 202): Harvard
+    Dataverse answers automated requests to this page with "202 Accepted".
+  * <https://ror.org/00hj8s172> (status 429), and hence "possibly invalid ROR
+    IDs: 00hj8s172": ror.org rate-limits automated requests. The ID is the
+    Research Organization Registry entry of Columbia University, the funder.
+
 ## Test environments
 
 * local: macOS 26 (arm64), R 4.6.2: `R CMD check --as-cran` on the built
