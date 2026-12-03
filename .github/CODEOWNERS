@@ -5,7 +5,7 @@
 
 # Everything: the package authors with write access. Add @geanders here once
 # she has accepted her invitation (GitHub rejects owners without write access).
-*               @lawrence-chillrud @LincoleJ @MajdAbid @rmp15
+*               @lawrence-chillrud @LincoleJ @MajdAbid @annapal @rmp15
 
 # Workflows, repository configuration and package metadata: the maintainers.
 /.github/       @lawrence-chillrud @rmp15
