@@ -83,16 +83,17 @@ discover_datasets <- function(
     }
   }
 
-  fell_back <- FALSE
-  result <- tryCatch(
-    discover_datasets_impl(versions, server, collection, quiet),
+  attempt <- tryCatch(
+    list(
+      result = discover_datasets_impl(versions, server, collection, quiet),
+      fell_back = FALSE
+    ),
     error = function(e) {
       # Fall back to the configured DOIs so a discovery outage degrades to the
       # previous behaviour rather than to a hard failure. If the fallback
       # fails too (typically: no connection at all), its error is the one
       # report; a warning about the first attempt would only repeat it.
       fallback <- discovery_from_options(versions, server, quiet)
-      fell_back <<- TRUE
       cli::cli_warn(
         c(
           "Automatic dataset discovery failed; fell back to the configured
@@ -102,9 +103,11 @@ discover_datasets <- function(
                {.code options(gtropic.doi_current = )} explicitly."
         )
       )
-      fallback
+      list(result = fallback, fell_back = TRUE)
     }
   )
+  result <- attempt$result
+  fell_back <- attempt$fell_back
 
   if (!(latest_requested && fell_back)) {
     .gtropic_session[[key]] <- list(result = result, at = Sys.time())
