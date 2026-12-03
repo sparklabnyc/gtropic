@@ -10,13 +10,17 @@ This is a new submission.
   Maintainer: 'Lawrence G. Chillrud <chili@u.northwestern.edu>'
   New submission
 
-  The same NOTE may list two URLs that work in a browser:
+  The same NOTE may also list the following. Both URLs work in a browser.
 
+  * "Possibly misspelled words in DESCRIPTION: IBTrACS": an acronym, spelled
+    out in the Description ("International Best Track Archive for Climate
+    Stewardship").
   * <https://dataverse.harvard.edu/dataverse/gtropic> (status 202): Harvard
     Dataverse answers automated requests to this page with "202 Accepted".
-  * <https://ror.org/00hj8s172> (status 429), and hence "possibly invalid ROR
-    IDs: 00hj8s172": ror.org rate-limits automated requests. The ID is the
-    Research Organization Registry entry of Columbia University, the funder.
+  * <https://ror.org/00hj8s172> (status 429 or a connection timeout), and
+    hence "possibly invalid ROR IDs: 00hj8s172": ror.org rate-limits or does
+    not answer automated requests. The ID is the Research Organization
+    Registry entry of Columbia University, the funder.
 
 ## Test environments
 
@@ -26,6 +30,9 @@ This is a new submission.
   R-release, R-oldrel-1 and R 4.2 (the declared minimum); macOS and Windows
   with R-release; and Ubuntu R-release with only the hard dependencies
   installed (`_R_CHECK_DEPENDS_ONLY_=true`).
+* win-builder: R-devel, R-release and R-oldrelease.
+* R-hub (R-devel): Linux and Windows, and the `nold` (no long double)
+  container.
 
 ## Notes for the reviewer
 
