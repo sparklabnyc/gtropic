@@ -34,7 +34,7 @@ Authors:
 
 Other contributors:
 \itemize{
-  \item Columbia University (\href{https://ror.org/00hj8s172}{ROR}) [funder]
+  \item Columbia University (ROR: 00hj8s172, \verb{https://ror.org/00hj8s172}) [funder]
 }
 
 }
