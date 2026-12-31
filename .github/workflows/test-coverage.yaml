@@ -35,11 +35,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           use-public-rspm: true
 
-      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      - uses: r-lib/actions/setup-r-dependencies@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           extra-packages: any::covr, any::xml2
           needs: coverage
@@ -69,7 +69,7 @@ jobs:
 
       # Fork pull requests get no CODECOV_TOKEN, so an upload failure only
       # fails the job outside pull requests.
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           fail_ci_if_error: ${{ github.event_name != 'pull_request' }}
           files: ./cobertura.xml
